@@ -1,0 +1,107 @@
+DORABELLA KEYWORD KEYS (K1, K2, K3) AND THE HALF-TURN HABIT
+written 2026-12-20 13:05:35   keywords 106   line p < 0.0167 (three families)
+TRANSCRIPTION: consensus reading (Hauer et al. 2025): symbols 23, 32, 34, 85, 86 read 14, 11, 12, 14, 12
+statistic: best mean quadgram log10-probability (English, Dracula) over every keyword x variant x reading order
+
+====================================================================================================
+HEADLINE
+====================================================================================================
+family  decrypts      real  n_pair   p_pair  n_shuf   p_shuf  power  verdict
+K1         16960    -6.516   10000   0.3847    2000   0.2089   100%  chance level
+K2          4240    -6.861   10000   0.8747    2000   0.8066   100%  chance level
+K3          3180    -6.775   10000   0.3419    2000   0.2844   100%  chance level
+
+A family matters only if the real cipher beats the PAIR-PRESERVING copies past the line, its controls
+show it can find a message, and the decrypt reads as English.
+
+----------------------------------------------------------------------------------------------------
+K1: keyword alphabet laid onto the directions (2 continuations x 16 layouts)
+----------------------------------------------------------------------------------------------------
+  vs pair-preserving  n=10000, mean -6.529, 95th pct -6.379, max -6.127
+  vs plain shuffle    n=2000, mean -6.581, 95th pct -6.430, max -6.247
+  best real decrypts (repeats left out):
+    [-6.516] WN  (alphabet from A, start dir 8, anticlockwise; fully reversed)
+        RSLRIAHDRHAWYINMAHZYLMAYIAMAO  SEESLWAYINONXWHIMNNMRFERSIXNXAO  HSTSLNDDINNKNLWNOTERXIPRMDQ
+    [-6.539] O  (alphabet from A, start dir 1, anticlockwise; fully reversed)
+        WXQWNEMHWMECANDREMBAQREANERES  XIIXQCEANDSDOCMNRDDRWKIWXNODOES  MXYXQDHHNDDPDQCDSYIWONTWRHU
+    [-6.581] MIGHTYHUNTER  (alphabet from A, start dir 5, anticlockwise; boustrophedon A)
+        NSTEUICEWAYLKHLGLLISSLHRARMYO  OYRWWRHKODILYLCKMITLLTEXWERICLC  TOIDOTHDFMOTLIDKOMESMOIEHRE
+    [-6.581] WN  (alphabet from A, start dir 8, anticlockwise; each line reversed)
+        AOHSTSLNDDINNKNLWNOTERXIPRMDQ  AOSEESLWAYINONXWHIMNNMRFERSIXNX  RSLRIAHDRHAWYINMAHZYLMAYIAM
+  controls, 0 misread symbols: n=50, key or text found 50/50, median letters right 100%, above null 95th pct 50/50
+  controls, 2 misread symbols: n=50, key or text found 49/50, median letters right 98%, above null 95th pct 50/50
+
+----------------------------------------------------------------------------------------------------
+K2: notebook key, each symbol turned by the keyword (Vigenere on the 8 directions; 8 variants)
+----------------------------------------------------------------------------------------------------
+  vs pair-preserving  n=10000, mean -6.785, 95th pct -6.652, max -6.310
+  vs plain shuffle    n=2000, mean -6.799, 95th pct -6.662, max -6.451
+  best real decrypts (repeats left out):
+    [-6.861] WMB  (turn by position mod 8, clockwise, restart each line; forward)
+        OFBPQEGSGLWODTOWHOUFMETTLNDSI  GHQUNZXBZRHORYDDKOSHEHINQNGXNCF  RIEHIBQLSTIBEYRDIDPFDFYZQNZ
+    [-6.893] ENIGMAVARIATIONS  (turn by position mod 8, clockwise, restart each line; boustrophedon B)
+        FSGDOXTRPPHLRSEADEFEACKHACEIB  GETONCALCERLERTNGEFYYUIQDXKDXPF  PKDIYSXPCGSKUREBFTWBTEIUHSE
+    [-6.936] NORBURY  (turn by position mod 8, clockwise, restart each line; forward)
+        OZEZQHAPTYCHQKESROYPWENXUNGMF  GBTENCQYMEOHEOTATOWROHCQANKQKPS  RCHRIEKHFGPUROHASDSPNFRCANC
+    [-6.945] DORABELLA  (turn by direction group, anticlockwise, restart each line; each line reversed)
+        WSXXYANBPSUHRIUNARILACTLKMESO  WSNKKANASYUHFRXAQHHEHECOTMXLGHT  FKTCHWQZCKFGUHUOCGZHTESYRCE
+  controls, 0 misread symbols: n=50, key or text found 49/50, median letters right 100%, above null 95th pct 50/50
+  controls, 2 misread symbols: n=50, key or text found 50/50, median letters right 98%, above null 95th pct 50/50
+
+----------------------------------------------------------------------------------------------------
+K3: Vigenere / Beaufort / variant Beaufort on the letters, then the notebook key (6 variants)
+----------------------------------------------------------------------------------------------------
+  vs pair-preserving  n=10000, mean -6.797, 95th pct -6.665, max -6.405
+  vs plain shuffle    n=2000, mean -6.811, 95th pct -6.658, max -6.359
+  best real decrypts (repeats left out):
+    [-6.775] EDOO  (vigenere, restart each line; forward)
+        XMQOWEFOFURDMADUNOTBLOPITTSRO  POFTSZWXYBDDAESCPORDDRECZTWWSCE  APTGOBPGRDEQNEGCODOBCPTOZTO
+    [-6.844] NEVINSON  (vigenere, running; boustrophedon A)
+        OLKTNPFPXTLIDLDWENNGCZPKLSMXF  ARKXFCUDAGUEBXLDOTRENKTYROKUPXL  RATHFAIMIOEREDAHFOOCTONTQEO
+    [-6.846] EDOO  (vigenere, running; forward)
+        XMQOWEFOFURDMADUNOTBLOPITTSRO  QDFDTOWGZQDNBTSMQDRNEGEMAIWFTRE  APTGOBPGRDEQNEGCODOBCPTOZTO
+    [-6.866] NEVINSON  (vigenere, running; forward)
+        OLKTNPFPXTLIDLDWENNGCZPKLSMXF  BDGUSHBYKQEEANYDBDSEDAKDLIXXSLK  RATHFAIMIOEREDAHFOOCTONTQEO
+  controls, 0 misread symbols: n=50, key or text found 46/50, median letters right 100%, above null 95th pct 50/50
+  controls, 2 misread symbols: n=50, key or text found 49/50, median letters right 98%, above null 95th pct 50/50
+
+====================================================================================================
+HALF-TURN INTERPLAY (descriptive): half-turns English would show in 86 neighbour pairs
+====================================================================================================
+  Dorabella: 27.   Plain notebook key: 15.4.   Most any 24-letter alphabet (K1) could give: 25.2
+  K1: highest ten
+       16.2  D (fromA)
+       15.9  G (fromA)
+       15.8  F (fromA)
+       15.7  O (fromA)
+       15.4  X (after)
+       15.4  T (after)
+       15.4  Q (after)
+       15.4  N (after)
+       15.4  K (after)
+       15.4  G (after)
+      ... median over all 212: 11.0;  reaching 27 or more: 0
+  K2: highest ten
+       15.2  Z (index cw)
+       15.2  Z (index acw)
+       15.2  Z (group cw)
+       15.2  Z (group acw)
+       15.2  Y (index cw)
+       15.2  Y (index acw)
+       15.2  Y (group cw)
+       15.2  Y (group acw)
+       15.2  X (index cw)
+       15.2  X (index acw)
+      ... median over all 424: 11.0;  reaching 27 or more: 0
+  K3: highest ten
+       15.2  Z (beaufort)
+       15.2  X (vigenere)
+       15.2  X (variant)
+       15.2  W (beaufort)
+       15.2  T (vigenere)
+       15.2  T (variant)
+       15.2  S (beaufort)
+       15.2  Q (vigenere)
+       15.2  Q (variant)
+       15.2  P (beaufort)
+      ... median over all 318: 10.9;  reaching 27 or more: 0
