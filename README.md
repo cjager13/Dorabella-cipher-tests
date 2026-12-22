@@ -2,13 +2,15 @@
 
 Fair statistical tests of Edward Elgar's 1897 Dorabella cipher.
 
-**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit and 30 in round 3: all but four of the key searches land at chance, and none of the four reads. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. About 100 families at their own lines would be expected to give about five such passes by chance.
+**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 8 in December 2026: all but four of the key searches land at chance, and none of the four reads. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. About 100 families at their own lines would be expected to give about five such passes by chance.
 
-The cipher is not random: it has strong habits in which symbol follows which. But scrambled copies that keep those habits do as well as the real cipher in almost every test, in every language, writing style and key tried. One habit is now firmly established: neighbouring symbols are far more often the same shape turned half round than in any enciphered English (p = 0.001), which replicates Hauer et al. (2021). Round 3 tested every coding rule that could produce it (doubled letters, shape homophones, alternate symbols turned, melodic moves): none fits, which points to the hand rather than the cipher.
+The cipher is not random: it has strong habits in which symbol follows which. But scrambled copies that keep those habits do as well as the real cipher in almost every test, in every language, writing style and key tried. One habit is now firmly established: neighbouring symbols are far more often the same shape turned half round than in any enciphered English (p = 0.001), which replicates Hauer et al. (2021). Round 3 tested every coding rule that could produce it (doubled letters, shape homophones, alternate symbols turned, melodic moves): none fits. That points towards the writer's hand, but a first look at another Elgar cipher (the 1886 Liszt fragment) shows almost no half-turns, so the source is still open.
 
 **Audit, November 2026.** A review of every file found that the tests built on "Elgar's own key" had used the wrong key (a modern reconstruction, not the key in Elgar's notebook), that symbol 32 had been read differently from every published transcription, and that two ideas (a word-gap symbol, and the cipher as a tune) had never been tested. All of these were rerun or tested; see [Audit, November 2026](#audit-november-2026). Nothing changed the conclusion.
 
 **Round 3, November 2026.** The half-turn habit, the dot in line 3, word gaps in five languages, the languages again with symbol 32 reopened, and the cipher as a tune in three more ways; see [Results, round 3](#results-round-3-18-23-november-2026). All at chance except one result about the half-turn habit, which does not read.
+
+**December 2026.** Keyword keys, the Union Flag as a key, and the Liszt fragment: all at chance; see [Results, December 2026](#results-december-2026).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -31,6 +33,37 @@ Round 2 added four rules:
 - **Random-key comparisons and confirmation runs.** Meaningful numbers (a date, birthdays, scales) must beat random numbers of the same size, and anything near the line gets a fresh, pre-registered confirmation run.
 
 p-values are (1 + copies at least as good) / (copies + 1), so they can never go below 1 / (copies + 1).
+
+## Results, December 2026
+
+Families were written into each script before it ran on the cipher. All use the consensus reading. The keyword and flag runs were made twice, on two machines, with matching results.
+
+| Idea tested | Script | p vs pair-preserving copies | Line | Power | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| K1: keyword alphabets laid onto the eight directions, 106 keywords | `Dorabella_keywords.py` | 0.38 | 0.0167 | 100% | Chance |
+| K2: notebook key, each symbol turned by the next keyword letter | `Dorabella_keywords.py` | 0.87 | 0.0167 | 100% | Chance |
+| K3: Vigenere, Beaufort and variant Beaufort, then the notebook key | `Dorabella_keywords.py` | 0.34 | 0.0167 | 100% | Chance |
+| F1: letter triples laid out by the Union Flag, cross arms and diagonals, 16 alphabets | `Dorabella_flag.py` | 0.86 | 0.01 | 100% | Chance |
+| F2A, F2B: loop counts run through a red-white-blue-white cycle (notebook key; any key) | `Dorabella_flag.py` | 0.33, 0.86 | 0.01 | 100%, 100% | Chance |
+| F3A, F3B: each colour turns or mirrors its symbols (notebook key; any key) | `Dorabella_flag.py` | 0.12, 0.11 | 0.01 | 100%, 72% | Chance |
+| The 18 glyphs on Elgar's 1886 Liszt programme spell 18 notes of *Les Preludes*, bars 201-204 | `Dorabella_liszt.py` | 0.16 (vs reordered glyphs) | 0.01 | - | Fails: 9 of 18 glyphs out of place |
+
+**Keywords.** The list covers Elgar's circle, all fourteen Enigma Variations, Nimrod, Jaeger and Hunter, Beethoven and the Pathetique, Mozart, and every single letter. The cipher is dated 14 July 1897. Jaeger met Elgar later that year and the Variations date from October 1898, so many of these words come after the cipher; they were included for completeness.
+
+**What the half-turns say about cipher types.** The number of half-turns English would show in 86 neighbouring pairs:
+
+| Cipher | Half-turns |
+| --- | --- |
+| Elgar's notebook key | 15 |
+| Best of the keyword alphabets tested | 16 |
+| An alphabet built to maximise them | 25 |
+| Keyword turning, Vigenere, Beaufort | about 11 (range 10-15) |
+| Transposition | about 12 |
+| **The Dorabella** | **27** |
+
+None of these explains the 27 on its own. That does not rule them out if the hand added half-turns on top of a message.
+
+**The Liszt fragment (exploratory).** Elgar's margin note of 1886 uses the same kind of symbols. In a poor scan it holds 0 or 1 half-turns in 17 neighbouring pairs, where the Dorabella's rate would give about 5 (chance of 0 or 1: about 1.5%). This was noticed after looking, on one small sample with uncertain readings, and the second reading was not blind. It leans against the half-turns being simply how Elgar drew these symbols. A sharper scan would settle it.
 
 ## Results, round 3 (18-23 November 2026)
 
@@ -60,7 +93,7 @@ Every script uses the consensus reading or chooses the uncertain symbols inside 
 - **Every second symbol turned (H1).** With the notebook key, one setting beats the copies (p = 0.0018), but the decrypt does not read ("...DAT FE CHAD ... TAR SUN ... AIR NI NOU..."), the same setting is one of the two the copies most often pick, and a diagnostic run afterwards showed it is not a consistent cipher rule. With any key (H1B) the search prefers no turning at all (p = 0.27).
 - **Melodic moves (H7).** If direction were a step of a tune, opposite directions would be up-then-down. Folk tunes do that in 16.5% of neighbouring moves; the Dorabella has 31%, and the tune tests are at chance.
 
-What is left is the hand: a writer who likes to follow a shape with its mirror image. Testing that needs drawings by volunteers (H5) or Elgar's other ciphers (H6); see Open threads.
+What is left is mainly the hand: a writer who likes to follow a shape with the same shape turned round. Testing that needs drawings by volunteers (H5) or Elgar's other ciphers (H6); see Open threads.
 
 **Latin again, p = 0.046 (T1).** Reopening symbol 32 left the Latin near miss where it was (0.049 twice in round 2). It is stable but weak: it misses the line by a factor of ten, about five results near 0.05 are expected among 100 families, and the decrypt does not read: "IO SIT ESDI SEU NTA RES ... REM OLLO QUE N TAM ... AQUAM...".
 
@@ -218,6 +251,14 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 
 `Dorabella_melody.py` was updated in round 3 (note lengths named short, plain, long) so that `Dorabella_melody3.py` can build on it; its results are unchanged.
 
+### December 2026 scripts
+
+| Script | Purpose |
+| --- | --- |
+| `Dorabella_keywords.py` | K1-K3 keyword keys, and how many half-turns each kind of keyword cipher would leave. Not the round 1 scripts `Dorabella_keyword.py` and `Dorabella_keyword2.py` |
+| `Dorabella_flag.py` | F1-F3B the Union Flag as a key layout and as a colour cycle (needs `Dorabella_keywords.py`) |
+| `Dorabella_liszt.py` | The Liszt fragment against its notes, and its half-turns (needs `Dorabella_transcription_Liszt.csv`, a transcription from a low-resolution scan) |
+
 ### Round 1 scripts
 
 | File | Purpose |
@@ -304,6 +345,9 @@ These are public-domain texts, included so every run can be reproduced exactly. 
 | `python Dorabella_melody3.py --build`, then `python Dorabella_melody3.py BS --stop-when-done` (or `BP`, `BK`, `OS`, `OP`, `OK`) | seconds; 15 min for the P families, 1.4 h for the K families |
 | `python Dorabella_spaces2.py --stop-when-done` (family WE needs the private letters file; left out without it) | 14 h |
 | `python Dorabella_dot.py --stop-when-done` | about 2 h for 1,000 copies; the published run went on to 10,369 copies in 17.7 h |
+| `python Dorabella_keywords.py` | a few minutes |
+| `python Dorabella_flag.py` | about an hour on 2 cores |
+| `python Dorabella_liszt.py` | seconds |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
 | `python Dorabella_numbers.py` | 1.6 h |
@@ -330,7 +374,8 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 
 ## Open threads
 
-- **Half-turn pairs: the hand.** The cipher's one firm oddity. Every coding rule tested for it failed (round 3), so the likeliest source is the writer's hand. Two tests need material from outside: **H5**, people drawing a known message in Elgar's symbols, to see whether the habit arises naturally; and **H6**, Elgar's other ciphertexts, to see whether they share it.
+- **Half-turn pairs: the hand.** The cipher's one firm oddity. Every coding rule tested for it failed (round 3), so the writer's hand is the obvious candidate, though the Liszt fragment leans against it. A simulated hand can be tested now (English plus a habit of redrawing the last symbol turned round). Two more tests need material from outside: **H5**, people drawing a known message in Elgar's symbols, to see whether the habit arises naturally; and **H6**, Elgar's other ciphertexts, to see whether they share it.
+- **Ready to run next:** half-turns as word breaks; keys that put the commonest English pairs on opposite shapes; half-turns as decoy symbols.
 - **Symbol 38 in line 3**, spaced like word gaps, but absent inside lines 1 and 2. Line 3 alone is too short to test (power 15-32%).
 - **Homophones, three alternating alphabets and any-key loop triples** cannot be ruled out by statistical search at this length (power 62-78%, 10% and 48%).
 - **A separate key for each line (L1)** would have very low power at 27-31 symbols a line; not run.
