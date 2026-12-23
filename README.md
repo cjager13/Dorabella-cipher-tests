@@ -2,7 +2,9 @@
 
 Fair statistical tests of Edward Elgar's 1897 Dorabella cipher.
 
-**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 8 in December 2026: all but four of the key searches land at chance, and none of the four reads. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. About 100 families at their own lines would be expected to give about five such passes by chance.
+**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 8 in December 2026: all but four of the key searches score no better than scrambled copies, and none of the four reads. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. Each script already divides its 0.05 among its families, so about 40 script runs would be expected to give about two such passes by chance; four or more happens about 14% of the time, and two of the four are the same cluster in line 1.
+
+**What "chance" means here.** It means the test found no message of the kind it looks for, not that there is no message. A clean English message with one symbol per letter is ruled out. A badly garbled one is not: see [Review, 22-23 December 2026](#review-22-23-december-2026).
 
 The cipher is not random: it has strong habits in which symbol follows which. But scrambled copies that keep those habits do as well as the real cipher in almost every test, in every language, writing style and key tried. One habit is now firmly established: neighbouring symbols are far more often the same shape turned half round than in any enciphered English (p = 0.001), which replicates Hauer et al. (2021). Round 3 tested every coding rule that could produce it (doubled letters, shape homophones, alternate symbols turned, melodic moves): none fits. That points towards the writer's hand, but a first look at another Elgar cipher (the 1886 Liszt fragment) shows almost no half-turns, so the source is still open.
 
@@ -11,6 +13,8 @@ The cipher is not random: it has strong habits in which symbol follows which. Bu
 **Round 3, November 2026.** The half-turn habit, the dot in line 3, word gaps in five languages, the languages again with symbol 32 reopened, and the cipher as a tune in three more ways; see [Results, round 3](#results-round-3-18-23-november-2026). All at chance except one result about the half-turn habit, which does not read.
 
 **December 2026.** Keyword keys, the Union Flag as a key, and the Liszt fragment: all at chance; see [Results, December 2026](#results-december-2026).
+
+**Review, 22-23 December 2026.** A second review of every script found no coding error that hides a solution, but corrected how several things were reported, and led to a new error-tolerant test and to reruns on the consensus reading; see [Review, 22-23 December 2026](#review-22-23-december-2026).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -23,7 +27,7 @@ Two kinds of scrambled copy are used:
 - **Plain shuffles.** The 87 symbols in random order.
 - **Pair-preserving shuffles.** A random order that keeps every adjacent symbol pair exactly as in the Dorabella. These keep the writer's habits but carry no language, so beating them is the stronger test.
 
-Each script also runs **planted text**: known text, enciphered the way that test assumes and put through the identical pipeline. That shows what a real message looks like and proves the method can find one. **Power** is the share of planted messages that stand out from the copies.
+Each script also runs **planted text**: known text, enciphered the way that test assumes and put through the identical pipeline. That shows what a real message looks like and proves the method can find one. **Power** is the share of planted messages that stand out from the copies. Unless a table says otherwise it is measured at the copies' 95th percentile, which is easier to pass than the test's own line, and with 0 or 2 misread symbols.
 
 Round 2 added four rules:
 
@@ -33,6 +37,34 @@ Round 2 added four rules:
 - **Random-key comparisons and confirmation runs.** Meaningful numbers (a date, birthdays, scales) must beat random numbers of the same size, and anything near the line gets a fresh, pre-registered confirmation run.
 
 p-values are (1 + copies at least as good) / (copies + 1), so they can never go below 1 / (copies + 1).
+
+## Review, 22-23 December 2026
+
+Most p-values from round 2 on were recalculated from the saved `state.json` files, and they match this README. A separate solver, written from scratch, also puts the main any-key English test at chance (p = 0.07).
+
+**Corrected**
+
+- **"Chance" was worded too strongly.** Power had only been measured with 0 or 2 misread symbols, while about 10 of the 87 are uncertain. Planted *Dracula* passages (60 for each row, each misread symbol turned one step) through the ordinary any-key search:
+
+| Misread symbols | Planted messages above the 95th percentile of the Dorabella's copies |
+| --- | --- |
+| 0 to 4 | 92-93% |
+| 6 | 82% |
+| 8 | 70% |
+| 10 | 48% |
+| 13 | 18% |
+| 17 | 3% |
+
+  Messages with 10 misreads also look like the Dorabella does: they beat plain shuffles easily and pair-preserving copies only weakly (median p = 0.13). A habit of the hand would look the same, so this is not evidence of a message.
+- **Any-key searches and the reading.** The November audit said tests that search for any key were not affected. That is true of the key, not of the reading. T3, TB, PC, PD, PE, the any-key and transposition families of the date, scales, numbers and notes tests, homophones and circle keys were run with all five disputed symbols at the old reading. The styles, private English, crib and quotation tests had only symbol 32 wrong.
+- **Expected passes.** Corrected from about five to about two (see the top of this page).
+- **Power at each test's own line.** Most tests barely change. The ones that fall below 80%: homophones H2 52%, H3 55%, HF 48% (reported as 62-78%); three alphabets 2% (10%); line 3 alone 12% and 28% (15% and 32%); any key plus a period-3 shift, PC, 78% (85%). F3B stays at 72%.
+- **Symbol 32.** Round 1 did try reading 11 there; round 2 did not.
+- **The scoring text.** The round 2 runs started between 1 and 8 October 2026 (`Dorabella_three.py`, `Dorabella_date.py`, `Dorabella_styles.py`, `Dorabella_cribs.py` and the quotation tests) were scored with a different `english.txt` from the one in this repository. Each run was consistent wherever it could be checked, so its p-values stand, but its raw scores cannot be reproduced exactly from the files here. Runs from 9 October on can.
+
+**New scripts.** `Dorabella_nextthree.py` (half-turns as word breaks, keys built for half-turns, a model of the hand) and `Dorabella_tolerant.py` (an error-tolerant test with the notebook key and the 4,096 spoke-walk keys, and 27 consensus reruns) were each written and frozen before touching the cipher. Results will be added here when the runs finish.
+
+Planted messages in the error-tolerant test, before any run on the cipher: with the notebook key, all 100 were found at every level up to 30 misdrawn symbols; with the 4,096 spoke keys, 96% with 5, 84% with 10, 67% with 15 and 43% with 20 (100 messages at each level).
 
 ## Results, December 2026
 
@@ -109,8 +141,8 @@ What is left is mainly the hand: a writer who likes to follow a shape with the s
 
 ### What was wrong
 
-- **"Elgar's key" was not Elgar's key.** Rounds 1 and 2 took the key from the decrypt BLTACEIARWUNISNF... printed on Cipher Mysteries. That comes from a tidy pigpen-style reconstruction (ABC DEF GHI JKL on one cross, MNO PQR STU WXY on the other, some groups running backwards). Elgar's notebook, and the key table on `Dorabella_cipher.jpg`, write the alphabet straight round the eight directions: ABC opening right, DEF down-right, GHI down, KLM down-left, NOP left, QRS up-left, TUW up, XYZ up-right, 1 loop = first letter. That key gives the widely printed reading BPECAHTCKYFRQDRIRR... (reproduced here at 85 of 87 symbols). Every fixed-key test was affected: TE, PA, PB, the DE family of the date, scales, numbers and notes tests, tick-shift, and the main comparison of the "is it language?" test. Tests that search for ANY key were not affected, and the sets-of-three key spaces (`Dorabella_allkeys.py`, cribs C2) already contained the notebook layout.
-- **Symbol 32.** It was fixed as code 18 on 1 October 2026; every published reading, including the five-transcription consensus of Hauer et al. (2025), has code 11 (one loop, opening up), and no search ever tried 11 there. The reruns use the consensus reading (symbols 23, 32, 34, 85, 86 read 14, 11, 12, 14, 12); the word-gap test treats 32 as uncertain.
+- **"Elgar's key" was not Elgar's key.** Rounds 1 and 2 took the key from the decrypt BLTACEIARWUNISNF... printed on Cipher Mysteries. That comes from a tidy pigpen-style reconstruction (ABC DEF GHI JKL on one cross, MNO PQR STU WXY on the other, some groups running backwards). Elgar's notebook, and the key table on `Dorabella_cipher.jpg`, write the alphabet straight round the eight directions: ABC opening right, DEF down-right, GHI down, KLM down-left, NOP left, QRS up-left, TUW up, XYZ up-right, 1 loop = first letter. That key gives the widely printed reading BPECAHTCKYFRQDRIRR... (reproduced here at 85 of 87 symbols). Every fixed-key test was affected: TE, PA, PB, the DE family of the date, scales, numbers and notes tests, tick-shift, and the main comparison of the "is it language?" test. Tests that search for ANY key were not affected by the wrong key (though several used the old reading of five symbols; see the December review), and the sets-of-three key spaces (`Dorabella_allkeys.py`, cribs C2) already contained the notebook layout.
+- **Symbol 32.** It was fixed as code 18 on 1 October 2026; every published reading, including the five-transcription consensus of Hauer et al. (2025), has code 11 (one loop, opening up), and no round 2 search ever tried 11 there (round 1 tried both). The reruns use the consensus reading (symbols 23, 32, 34, 85, 86 read 14, 11, 12, 14, 12); the word-gap test treats 32 as uncertain.
 - **The "is it language?" test missed the known oddity.** Its mirror features did not count neighbours that are the same shape turned half round, the excess Hauer et al. (2021) and Massey reported, and its main comparison used the wrong key.
 - **Never tested:** one symbol as the gap between words, and the cipher read directly as a tune.
 - **Checked and sound:** the pair-preserving shuffle, p-values, seeds, controls, and the privacy of the letters (no letters state file is in the repository). A calibration run showed planted English beats all of its own pair-preserving copies (10 of 10).
@@ -259,6 +291,13 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | `Dorabella_flag.py` | F1-F3B the Union Flag as a key layout and as a colour cycle (needs `Dorabella_keywords.py`) |
 | `Dorabella_liszt.py` | The Liszt fragment against its notes, and its half-turns (needs `Dorabella_transcription_Liszt.csv`, a transcription from a low-resolution scan) |
 
+### Review scripts (December 2026)
+
+| Script | Purpose |
+| --- | --- |
+| `Dorabella_nextthree.py` | Half-turns as word breaks, keys built for half-turns, and a model of the hand: 8 families |
+| `Dorabella_tolerant.py` | EN, ES: fixed keys with any symbol allowed to be one step out. Also 27 round-2 any-key families rerun on the consensus reading or with symbol 32 reopened, stopping early once the verdict is settled |
+
 ### Round 1 scripts
 
 | File | Purpose |
@@ -314,7 +353,7 @@ Put all scripts, `Dorabella_transcription.csv` and the corpora in one folder. **
 
 **Folk tunes for the melody scripts (not included).** From the music21 project: download https://github.com/cuthbertLab/music21 and copy these folders from `music21/corpus/` next to the scripts: `essenFolksong` (all three melody scripts), and `oneills1850`, `ryansMammoth` and `airdsAirs` (`Dorabella_melody3.py`, family M1). Their licences allow non-commercial use only, so neither the folders nor the files built from them (`melody.txt`, `melody_steps.txt`, `melody_british.txt`, `melody_octave.txt`, and the `*_train.tmp` files) are in this repository.
 
-These are public-domain texts, included so every run can be reproduced exactly. `english.txt` is the exact file all round-2 scores came from. `Dorabella_languages.py` keeps every text between Project Gutenberg's START and END markers and drops the licence text. The English scorer reads `english.txt` as it is, so use the same file throughout.
+These are public-domain texts, included so runs can be reproduced. `english.txt` is the file used from 9 October 2026 on; some earlier round-2 runs used another version (see Notes on the logs). `Dorabella_languages.py` keeps every text between Project Gutenberg's START and END markers and drops the licence text. The English scorer reads `english.txt` as it is, so use the same file throughout.
 
 ### Commands and run times (8-core laptop)
 
@@ -348,6 +387,9 @@ These are public-domain texts, included so every run can be reproduced exactly. 
 | `python Dorabella_keywords.py` | a few minutes |
 | `python Dorabella_flag.py` | about an hour on 2 cores |
 | `python Dorabella_liszt.py` | seconds |
+| `python Dorabella_nextthree.py` | 10-16 h (estimate) |
+| `python Dorabella_tolerant.py --only EN ES` | a few minutes (estimate) |
+| `python Dorabella_tolerant.py` | 1 to 1.5 days (estimate); longer if a family comes close to its line |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
 | `python Dorabella_numbers.py` | 1.6 h |
@@ -366,8 +408,8 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 
 - **Two transcriptions were used in round 1.** The marathon, allkeys, loopgroups, numbers, phrase and keyword runs used the first transcription. The `Dorabella_v2.py` runs and all of round 2 used the rechecked one in `Dorabella_transcription.csv`, whose `first_transcription_code` column shows the differences.
 - **Position 32 was settled as 18 on 1 October 2026**, after a look at the highest-resolution scan; round 2 leaves 9 symbols uncertain and chooses them inside the search where the script allows it. Every published transcription reads 11 there; the audit reruns use 11, and reopening it changed nothing (run-together English p = 0.29).
-- **`nb_*_out/` reports show only the families that were rerun.** The other families in those reports say "waiting for copies"; they search for any key and did not need rerunning.
-- **One `english.txt` for all of round 2.** Every round-2 report was scored with the same file, the current Gutenberg #345 release of *Dracula*. A different edition shifts raw scores by a few hundredths but not the p-values, since each run scores the cipher and its copies with the same file.
+- **`nb_*_out/` reports show only the families that were rerun.** The other families in those reports say "waiting for copies"; they search for any key, so the wrong key did not affect them. They were left on the old reading of five symbols; `Dorabella_tolerant.py` reruns them on the consensus reading.
+- **Two versions of `english.txt` in round 2.** Corrected 23 December 2026: this note used to say every round-2 report was scored with the same file. The runs started between 1 and 8 October 2026 (three, date, styles, cribs and the quotation tests) used a different version. Rescoring their published decrypts with today's file changes the scores by up to about 0.9. The verdicts are not affected, since each run scored the cipher and its copies with the same file.
 - **Reports regenerated for display only.** On 10 October 2026 the reports were rewritten with `--report-only` so that every "words:" line uses the large display dictionary (about 11,700 words) instead of a 309-word list. The display never affects scores. Earlier versions are kept as `*_final_report_old.txt`, and every changed line was checked by eye: only the timestamp and word lines differ.
 - **Some early entries in `numbers_out/log.txt` should be ignored.** The runs before 14:15 on 2026-09-29 used an `english.txt` that had extra notes appended.
 - **`numbers_out/` holds two different tests.** Round 1's `Dorabella_numbers.py` (rare symbols as digits) and round 2's `Dorabella_scales.py --set numbers` (birthdays, ages, line lengths) both wrote to this folder; the log shows which entries are which, and the round-2 report is `numbers_out_final_report.txt`.
@@ -375,11 +417,11 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 ## Open threads
 
 - **Half-turn pairs: the hand.** The cipher's one firm oddity. Every coding rule tested for it failed (round 3), so the writer's hand is the obvious candidate, though the Liszt fragment leans against it. A simulated hand can be tested now (English plus a habit of redrawing the last symbol turned round). Two more tests need material from outside: **H5**, people drawing a known message in Elgar's symbols, to see whether the habit arises naturally; and **H6**, Elgar's other ciphertexts, to see whether they share it.
-- **Ready to run next:** half-turns as word breaks; keys that put the commonest English pairs on opposite shapes; half-turns as decoy symbols.
+- **Running or ready to run:** half-turns as word breaks, keys that put the commonest English pairs on opposite shapes, and a simulated hand (`Dorabella_nextthree.py`); the error-tolerant test and the consensus reruns (`Dorabella_tolerant.py`). Half-turns as decoy symbols still needs a script.
 - **Symbol 38 in line 3**, spaced like word gaps, but absent inside lines 1 and 2. Line 3 alone is too short to test (power 15-32%).
-- **Homophones, three alternating alphabets and any-key loop triples** cannot be ruled out by statistical search at this length (power 62-78%, 10% and 48%).
+- **Homophones, three alternating alphabets and any-key loop triples** cannot be ruled out by statistical search at this length (power at the 95th percentile 62-78%, 10% and 48%; less at their own lines).
 - **A separate key for each line (L1)** would have very low power at 27-31 symbols a line; not run.
-- **A blind re-reading of the uncertain symbols**, by someone who has not seen these results, would settle positions 32 and 67.
+- **A blind re-reading of all 87 symbols**, by two or three people who have not seen these results. This is now the most useful outside help: misread symbols are the main limit on what these tests can rule out.
 
 ## Images
 
