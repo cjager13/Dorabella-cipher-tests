@@ -1,0 +1,214 @@
+DORABELLA NEXT THREE REPORT  (roadmap tests 1, 2 and 3)
+started 2026-12-22T17:00:49-07:00   written 2026-12-23T13:30:55-07:00
+compute time 20h 30m 02.7s   sessions 2
+KEY: Elgar's NOTEBOOK key (ABC DEF GHI KLM NOP QRS TUW XYZ round directions 3,4,5,6,7,8,1,2; 1 loop = first letter)
+TRANSCRIPTION: consensus reading (Hauer et al. 2025): symbols 23, 32, 34, 85, 86 read 14, 11, 12, 14, 12
+eight pre-registered families: the line is p < 0.00625; a pass also needs its gate and must read
+
+family  p copies p shuffle power 95% power line    gate  verdict
+W1        0.2228    0.1850       99%        95%  FAILED  Chance
+W2        0.2507    0.2410       68%        40%      ok  INCONCLUSIVE: power too low
+K1        0.5834    0.0066      100%       100%  FAILED  Chance
+K2        0.5654    0.0233       88%        88%      ok  Chance
+ND        0.1989    0.0020      100%       100%      ok  Chance
+NS        0.0515    0.0020      100%       100%      ok  Chance
+AD        0.3836    0.0066       70%        52%      ok  Chance
+AS        0.9101    0.0199       75%        65%      ok  Chance
+
+====================================================================================================
+TEST 1  HALF-TURNS AS WORD BREAKS
+====================================================================================================
+word lengths if all 27 half-turns are breaks: 1 5 3 2 2 1 8 6 4 7 2 6 1 2 3 2 2 2 1 1 2 2 4 2 1 2 5 8
+
+W1  test 1 strict: every half-turn is a word end
+  gate: 27 half-turns against 21.3 expected (95% range 16-26), p = 0.0295: FAILED
+  log likelihood -61.47;  copies mean -64.67, 95th pct -58.26, line -55.45;  real English mean -50.49
+  p vs 20,000 pair-preserving copies 0.2228;  vs breaks dropped at random 0.1850
+  power 99% at 95%, 95% at the line (398 English passages);  p over the 1,024 readings 0.1651 to 0.8472
+
+W2  test 1 loose: word ends are half-turns, some half-turns are accidents
+  gate: 27 half-turns against 29.4 expected (95% range 23-36), p = 0.5858: ok
+  log likelihood -55.50;  copies mean -57.03, 95th pct -53.75, line -52.35;  real English mean -52.90
+  p vs 20,000 pair-preserving copies 0.2507;  vs breaks dropped at random 0.2410
+  power 68% at 95%, 40% at the line (2000 English passages);  p over the 1,024 readings 0.2149 to 0.9146
+
+====================================================================================================
+TEST 3  DOES THE MODEL OF THE HAND FIT?  (rejected below p = 0.0125)
+====================================================================================================
+
+ND  notebook key, habit D: English alone 15.28 half-turns; fitted r = 0.174;  p = 0.2476  fits  (19,048 simulated messages with 27)
+  statistic                      Dorabella  model mean   95% range        p
+  same-loop half-turns                  13        10.0      5-15     0.3286
+  turn none                             14         8.6      4-14     0.0820
+  turn 45                               16        16.9     10-24     0.9275
+  turn 90                               11        16.7     10-24     0.1518
+  same symbol twice                      4         2.7      0-6      0.5467
+  equal loop counts                     27        31.3     23-40     0.4004
+  symbol coincidences                  438       452.6    368-566    0.8578
+  different symbols used                20        20.5     18-23     0.9823
+  repeated pairs                        19        17.5     10-26     0.7706
+  repeated triples                       2         3.2      0-9      0.8895
+  longest chain of half-turns            3         3.4      2-6      1.0000
+  there-and-back (x, y, x)               2         2.7      0-6      0.9355
+  most half-turns in 20 pairs           11         9.5      8-12     0.3345
+  direction coincidences              1130      1066.1    938-1232   0.3858
+
+NS  notebook key, habit S: English alone 15.34 half-turns; fitted r = 0.173;  p = 0.0982  fits  (19,020 simulated messages with 27)
+  statistic                      Dorabella  model mean   95% range        p
+  same-loop half-turns                  13        19.5     15-24     0.0177
+  turn none                             14         8.6      4-14     0.0857
+  turn 45                               16        16.9     10-24     0.9267
+  turn 90                               11        16.8     10-24     0.1438
+  same symbol twice                      4         2.6      0-6      0.5213
+  equal loop counts                     27        40.5     32-49     0.0027
+  symbol coincidences                  438       453.9    366-574    0.8400
+  different symbols used                20        20.3     18-23     1.0000
+  repeated pairs                        19        19.5     12-28     1.0000
+  repeated triples                       2         3.7      0-9      0.6995
+  longest chain of half-turns            3         3.4      2-6      1.0000
+  there-and-back (x, y, x)               2         4.4      1-8      0.3005
+  most half-turns in 20 pairs           11         9.5      8-12     0.3292
+  direction coincidences              1130      1065.5    938-1228   0.3878
+
+AD  random keys, habit D: English alone 10.8 half-turns; fitted r = 0.215;  p = 0.2804  fits  (17,596 simulated messages with 27)
+  statistic                      Dorabella  model mean   95% range        p
+  same-loop half-turns                  13         8.9      4-14     0.1762
+  turn none                             14         8.2      3-14     0.0754
+  turn 45                               16        17.0     10-25     0.9267
+  turn 90                               11        16.9     10-25     0.1429
+  same symbol twice                      4         2.5      0-6      0.4587
+  equal loop counts                     27        28.3     19-39     0.8783
+  symbol coincidences                  438       431.0    350-542    0.8240
+  different symbols used                20        21.1     18-24     0.6157
+  repeated pairs                        19        16.2      9-24     0.5250
+  repeated triples                       2         2.6      0-8      1.0000
+  longest chain of half-turns            3         3.5      2-6      1.0000
+  there-and-back (x, y, x)               2         2.8      0-6      0.9275
+  most half-turns in 20 pairs           11         9.6      8-12     0.3919
+  direction coincidences              1130      1042.7    904-1276   0.3398
+
+AS  random keys, habit S: English alone 10.84 half-turns; fitted r = 0.215;  p = 0.0492  fits  (17,642 simulated messages with 27)
+  statistic                      Dorabella  model mean   95% range        p
+  same-loop half-turns                  13        21.4     17-25     0.0015
+  turn none                             14         8.1      3-14     0.0694
+  turn 45                               16        17.0     10-25     0.9159
+  turn 90                               11        16.9     10-25     0.1505
+  same symbol twice                      4         2.5      0-6      0.4816
+  equal loop counts                     27        40.8     32-50     0.0023
+  symbol coincidences                  438       440.5    352-566    0.9653
+  different symbols used                20        20.8     18-23     0.8147
+  repeated pairs                        19        19.4     12-27     1.0000
+  repeated triples                       2         3.6      0-9      0.7178
+  longest chain of half-turns            3         3.5      2-6      1.0000
+  there-and-back (x, y, x)               2         5.4      2-9      0.1385
+  most half-turns in 20 pairs           11         9.6      8-12     0.3888
+  direction coincidences              1130      1040.7    904-1270   0.3284
+
+====================================================================================================
+K1  test 2: any key with TH, AN, ER, RE, ES, IT on opposite shapes
+====================================================================================================
+gate: English through the winning key shows 17.2 half-turns (95% range 10-25); 27 has p = 0.0235: FAILED
+search 6 restarts x 12000 steps x 5 orders
+real -12.093 (seeds -12.093, -12.011, -11.815, -12.095, -12.440);  verdict: Chance
+  pair-preserving  n=1000/1000  mean -12.052  95th pct -11.779  max -11.397
+  plain shuffle    n=300/300  mean -12.642  95th pct -12.289  max -12.072
+  best decrypt [-11.815] each line reversed
+      OWFACARETTLEEPERMEWCGIDLYISTH
+      OWAGGARMOULEWEDMFLSEESINGIALD
+      EDIARILOFTIFOMULESOFBURSOULOS
+      words: owfa CARE tt LEE PER mew CGI dly IST HOW agg ARM oule WED mfl SEE SING ialded IAR iloftifomu LES ofbur SOUL os
+  planted, 0 misread: n=20, right order 15, median letters right 99%, median score -9.378
+  planted, 2 misread: n=20, right order 17, median letters right 95%, median score -9.761
+
+====================================================================================================
+K2  test 2: any key giving English 22 or more half-turns
+====================================================================================================
+gate: English through the winning key shows 22.2 half-turns (95% range 14-31); 27 has p = 0.3226: ok
+search 8 restarts x 20000 steps x 5 orders
+real -12.568 (seeds -13.578, -12.361, -12.568, -12.113, -15.645);  verdict: Chance
+  pair-preserving  n=1000/1000  mean -12.865  95th pct -11.836  max -11.448
+  plain shuffle    n=300/300  mean -15.089  95th pct -12.793  max -12.066
+  best decrypt [-12.113] forward
+      QCSIUNDIMPRETHEBEENCCEHOPOLRA
+      DEDNOIMWISEESNLTDERENGATHOMMO
+      RASANGASHGYLASENGTALICLANIHOI
+      words: qcs IUN DIM PRE THE BEEN cce HOP olradednoimwi SEES nlt DER ENG athommora SAN g ASH gy LAS ENG t ALI CLAN ihoi
+  planted, 0 misread: n=20, right order 17, median letters right 100%, median score -9.342
+  planted, 2 misread: n=20, right order 13, median letters right 97%, median score -9.731
+
+====================================================================================================
+ND  test 3: notebook key, hand turned the direction
+====================================================================================================
+search 3 restarts x 1500 steps x 5 orders; payment per spoiled symbol -6.99
+real -15.518 (seeds -15.518, -15.518, -15.518, -15.518, -15.523);  verdict: Chance
+  pair-preserving  n=2000/2000  mean -15.717  95th pct -15.333  max -14.986
+  plain shuffle    n=500/500  mean -16.651  95th pct -16.162  max -15.755
+  best decrypt [-15.518] fully reversed; symbols taken as spoiled: 6, 9, 11, 13, 28, 32, 50, 53, 55, 63, 69, 74
+      CXDCHSGPCGSQUERESGIUDESURSESF
+      XKKNDASUERFRTQGHERRECLKCXHART
+      SIGXYXDRPPHRRIRDARMYACTRACEPB
+      words: cxdchsgpcgs QUE RES giude SUR sesfxkkn DAS UER frtqg HERR eclkcx HART SIG xyxdrpphrrird ARMY ac TRACE pb
+  planted, 0 misread: n=20, right order 19, median letters right 94%, median score -9.985, spoiled symbols 12.1
+  planted, 2 misread: n=20, right order 20, median letters right 91%, median score -10.437, spoiled symbols 12.2
+
+====================================================================================================
+NS  test 3: notebook key, hand redrew the whole shape
+====================================================================================================
+search 3 restarts x 1500 steps x 5 orders; payment per spoiled symbol -7.01
+real -15.535 (seeds -15.535, -15.535, -15.535, -15.535, -15.535);  verdict: Chance
+  pair-preserving  n=2000/2000  mean -15.900  95th pct -15.533  max -15.086
+  plain shuffle    n=500/500  mean -16.770  95th pct -16.272  max -15.787
+  best decrypt [-15.535] fully reversed; symbols taken as spoiled: 13, 28, 50, 53, 55, 57, 59, 63, 74
+      CXDCHSGPCGSQUERESGWUDESUNSESA
+      XOKEDASUERFRTQGHERRECLKCXHTRT
+      SOGXYXDRPPHRRIRDERFYKCTHACEPB
+      words: cxdchsgpcgs QUE RES gwude SUN sesaxoke DAS UER frtqg HERR eclkcxhtrtsogxyxdrpphrrir DER fykcth ACE pb
+  planted, 0 misread: n=20, right order 20, median letters right 92%, median score -10.034, spoiled symbols 14.2
+  planted, 2 misread: n=20, right order 19, median letters right 88%, median score -10.502, spoiled symbols 13.8
+
+====================================================================================================
+AD  test 3: any key, hand turned the direction
+====================================================================================================
+search 12 restarts x 100000 steps x 5 orders; payment per spoiled symbol -6.14
+real -10.812 (seeds -10.812, -10.996, -10.766, -10.829, -10.704);  verdict: Chance
+  pair-preserving  n=1000/1000  mean -10.839  95th pct -10.636  max -10.397
+  plain shuffle    n=300/300  mean -11.327  95th pct -11.018  max -10.731
+  best decrypt [-10.704] fully reversed; symbols taken as spoiled: 9, 13, 14, 28, 32, 39, 53, 60, 69, 74
+      EAGETISDESIUNCOMISINGMINTIMEF
+      ALLAGAINTOFORUSTMOONEBLEATHOR
+      IESAWAGODDTOOKOUROFWHERTHEMDC
+      words: ea GET is DES IUN COM i SING MIN TIME FALL AGAIN tofo RUST MOON eblea THOR ie SAW ag ODD TOOK OUR ofw HER THEM dc
+  planted, 0 misread: n=20, right order 15, median letters right 53%, median score -10.502, spoiled symbols 17.2
+  planted, 2 misread: n=20, right order 15, median letters right 51%, median score -10.512, spoiled symbols 16.1
+
+====================================================================================================
+AS  test 3: any key, hand redrew the whole shape
+====================================================================================================
+search 12 restarts x 100000 steps x 5 orders; payment per spoiled symbol -6.16
+real -10.961 (seeds -10.961, -11.036, -10.820, -10.998, -10.816);  verdict: Chance
+  pair-preserving  n=1000/1000  mean -10.802  95th pct -10.585  max -10.208
+  plain shuffle    n=300/300  mean -11.399  95th pct -11.065  max -10.703
+  best decrypt [-10.816] fully reversed; symbols taken as spoiled: 13, 39, 53, 57, 59, 63
+      IATISONLINOFUSEDONBUTDOUTODON
+      ATHATHOUSEREWFNSDEEMIGHIASWEW
+      ORNACATELLSEEMETHERCHIWSPIDLY
+      words: i ATI SON linof USED on BUT d OUT o DON a THAT HOUSE rewfns DEEM IGH iaswe WORN aca TELLS ee MET HER CHI wspidly
+  planted, 0 misread: n=20, right order 18, median letters right 77%, median score -10.105, spoiled symbols 17.4
+  planted, 2 misread: n=20, right order 14, median letters right 38%, median score -10.477, spoiled symbols 18.2
+
+Run log (last 15):
+  2026-12-23T11:45:45-07:00 AS shuffle 288/300  (15m 49.4s)
+  2026-12-23T11:56:49-07:00 AD doublet 928/1000  (11m 03.4s)
+  2026-12-23T12:09:38-07:00 AS doublet 928/1000  (12m 49.0s)
+  2026-12-23T12:16:55-07:00 AD doublet 944/1000  (7m 17.1s)
+  2026-12-23T12:25:32-07:00 AS doublet 944/1000  (8m 36.9s)
+  2026-12-23T12:32:03-07:00 AD doublet 960/1000  (6m 30.6s)
+  2026-12-23T12:41:08-07:00 AS doublet 960/1000  (9m 04.7s)
+  2026-12-23T12:47:54-07:00 AD doublet 976/1000  (6m 46.4s)
+  2026-12-23T12:53:23-07:00 AD shuffle 300/300  (5m 27.9s)
+  2026-12-23T13:02:34-07:00 AS doublet 976/1000  (9m 11.0s)
+  2026-12-23T13:09:31-07:00 AS shuffle 300/300  (6m 56.9s)
+  2026-12-23T13:16:11-07:00 AD doublet 992/1000  (6m 40.1s)
+  2026-12-23T13:24:05-07:00 AS doublet 992/1000  (7m 54.5s)
+  2026-12-23T13:27:00-07:00 AD doublet 1000/1000  (2m 54.6s)
+  2026-12-23T13:30:54-07:00 AS doublet 1000/1000  (3m 54.1s)

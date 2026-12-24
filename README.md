@@ -2,11 +2,13 @@
 
 Fair statistical tests of Edward Elgar's 1897 Dorabella cipher.
 
-**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 8 in December 2026: all but four of the key searches score no better than scrambled copies, and none of the four reads. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. Each script already divides its 0.05 among its families, so about 40 script runs would be expected to give about two such passes by chance; four or more happens about 14% of the time, and two of the four are the same cluster in line 1.
+**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 18 in December 2026: all but four of the key searches score no better than scrambled copies, and none of the four reads. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. Each script already divides its 0.05 among its families, so about 40 script runs would be expected to give about two such passes by chance; four or more happens about 14% of the time, and two of the four are the same cluster in line 1.
 
 **What "chance" means here.** It means the test found no message of the kind it looks for, not that there is no message. A clean English message with one symbol per letter is ruled out. A badly garbled one is not: see [Review, 22-23 December 2026](#review-22-23-december-2026).
 
-The cipher is not random: it has strong habits in which symbol follows which. But scrambled copies that keep those habits do as well as the real cipher in almost every test, in every language, writing style and key tried. One habit is now firmly established: neighbouring symbols are far more often the same shape turned half round than in any enciphered English (p = 0.001), which replicates Hauer et al. (2021). Round 3 tested every coding rule that could produce it (doubled letters, shape homophones, alternate symbols turned, melodic moves): none fits. That points towards the writer's hand, but a first look at another Elgar cipher (the 1886 Liszt fragment) shows almost no half-turns, so the source is still open.
+The cipher is not random: it has strong habits in which symbol follows which. But scrambled copies that keep those habits do as well as the real cipher in almost every test, in every language, writing style and key tried. Two habits are now established. First, neighbouring symbols are far more often the same shape turned half round than in any enciphered English (p = 0.001), which replicates Hauer et al. (2021). Round 3 tested every coding rule that could produce it (doubled letters, shape homophones, alternate symbols turned, melodic moves): none fits. That points towards the writer's hand, but a first look at another Elgar cipher (the 1886 Liszt fragment) shows almost no half-turns, so the source is still open.
+
+Second, the eight directions fall into two groups of four, and the cipher rarely crosses from one to the other ("posture blocks", found by [christophemarc](https://github.com/christophemarc/Dorabella_Cipher) and confirmed by [Frostbyrne](https://github.com/Frostbyrne/short-cipher-ledger)); see [Results, 23 December 2026](#results-23-december-2026).
 
 **Audit, November 2026.** A review of every file found that the tests built on "Elgar's own key" had used the wrong key (a modern reconstruction, not the key in Elgar's notebook), that symbol 32 had been read differently from every published transcription, and that two ideas (a word-gap symbol, and the cipher as a tune) had never been tested. All of these were rerun or tested; see [Audit, November 2026](#audit-november-2026). Nothing changed the conclusion.
 
@@ -15,6 +17,8 @@ The cipher is not random: it has strong habits in which symbol follows which. Bu
 **December 2026.** Keyword keys, the Union Flag as a key, and the Liszt fragment: all at chance; see [Results, December 2026](#results-december-2026).
 
 **Review, 22-23 December 2026.** A second review of every script found no coding error that hides a solution, but corrected how several things were reported, and led to a new error-tolerant test and to reruns on the consensus reading; see [Review, 22-23 December 2026](#review-22-23-december-2026).
+
+**23 December 2026.** Ten more families, none past its line. An English message in Elgar's notebook key, or in any of the 4,096 keys that walk the alphabet round the eight directions, is ruled out even if about a third of the symbols are one step out. An independent audit of this and other projects agrees with the main results; see [Results, 23 December 2026](#results-23-december-2026).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -62,9 +66,41 @@ Most p-values from round 2 on were recalculated from the saved `state.json` file
 - **Symbol 32.** Round 1 did try reading 11 there; round 2 did not.
 - **The scoring text.** The round 2 runs started between 1 and 8 October 2026 (`Dorabella_three.py`, `Dorabella_date.py`, `Dorabella_styles.py`, `Dorabella_cribs.py` and the quotation tests) were scored with a different `english.txt` from the one in this repository. Each run was consistent wherever it could be checked, so its p-values stand, but its raw scores cannot be reproduced exactly from the files here. Runs from 9 October on can.
 
-**New scripts.** `Dorabella_nextthree.py` (half-turns as word breaks, keys built for half-turns, a model of the hand) and `Dorabella_tolerant.py` (an error-tolerant test with the notebook key and the 4,096 spoke-walk keys, and 27 consensus reruns) were each written and frozen before touching the cipher. Results will be added here when the runs finish.
+**New scripts.** `Dorabella_nextthree.py` and `Dorabella_tolerant.py` were each written and frozen before touching the cipher. Finished results follow; of the 27 consensus reruns in `Dorabella_tolerant.py`, the first eight are done and all at chance (CK 0.76, PE 0.72, H2 0.40, H3 0.77, HF 0.65, ST 0.41, NT 0.15, DT 0.68; line 0.00093). PE, H2 and HF have too little power to say much. The other 19 will be added when they end.
 
-Planted messages in the error-tolerant test, before any run on the cipher: with the notebook key, all 100 were found at every level up to 30 misdrawn symbols; with the 4,096 spoke keys, 96% with 5, 84% with 10, 67% with 15 and 43% with 20 (100 messages at each level).
+## Results, 23 December 2026
+
+| Idea tested | Script | p vs pair-preserving copies | Line | Power at the line | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| W1: every half-turn is a word end | `Dorabella_nextthree.py` | 0.22 | 0.00625 | 95% | No sign; 27 breaks are also too many for English (p = 0.03) |
+| W2: word ends are half-turns, some half-turns are accidents | `Dorabella_nextthree.py` | 0.25 | 0.00625 | 40% | Inconclusive |
+| K1: any key with TH, AN, ER, RE, ES, IT on opposite shapes | `Dorabella_nextthree.py` | 0.58 | 0.00625 | 100% | No sign |
+| K2: any key that gives English 22 or more half-turns | `Dorabella_nextthree.py` | 0.57 | 0.00625 | 88% | No sign; search sometimes stuck (seeds -12.1 to -15.6) |
+| ND: notebook key, the hand turns a symbol's direction to face the last one | `Dorabella_nextthree.py` | 0.20 | 0.00625 | 100% | No sign |
+| NS: notebook key, the hand redraws the last shape turned round | `Dorabella_nextthree.py` | 0.052 | 0.00625 | 100% | No sign |
+| AD: as ND, any key | `Dorabella_nextthree.py` | 0.38 | 0.00625 | 52% | Weak miss |
+| AS: as NS, any key | `Dorabella_nextthree.py` | 0.91 | 0.00625 | 65% | Weak miss |
+| EN: notebook key, any symbol may be one step out | `Dorabella_tolerant.py` | 0.99 | 0.0125 | 100% | **Ruled out** |
+| ES: 4,096 spoke-walk keys, any symbol may be one step out | `Dorabella_tolerant.py` | 0.81 | 0.0125 | 100% | **Ruled out** |
+
+**The error-tolerant test (EN, ES).** The key is fixed and any symbol may be moved one step (45 degrees) at a price. The Dorabella scores -13.79 with the notebook key and -11.98 with the best spoke key. All 240 planted *Dracula* passages, with 0 to 25 misdrawn symbols, scored past the line. A check afterwards went to 35 misdrawn symbols out of 87: every planted message (60 for EN, 16 for ES at each level) beat all of its own scrambled copies, and none scored as low as the Dorabella. This covers English letter by letter with direction slips of one step. It does not cover other spelling, other languages or wrong loop counts.
+
+An earlier version of this page gave ES a power of 96% with 5 misdrawn symbols falling to 43% with 20. That was measured against pooled copies of messages written in the same keys, which score unusually high, and was too low.
+
+**Does a habit of the hand explain the cipher?** Partly. Enciphered English in which the hand turns about one symbol in five to face the one before it (habit D, 17% with the notebook key, 21% with random keys) gives 27 half-turns and matches 14 other statistics chosen in advance (p = 0.25 and 0.28). Redrawing the whole last shape (habit S) fits worse: it predicts about 20 same-loop half-turns, not 13 (p = 0.098 and 0.049 overall, line 0.0125).
+
+**But neither explains the second habit.** Split the eight directions into up, up-left, down and down-right against the other four. The Dorabella crosses between the groups 18 times in 86 pairs. Simulated messages with habit D or S and exactly 27 half-turns cross about 32 to 34 times (p = 0.0002 to 0.0005), and allowing the best of all 35 possible splits leaves p = 0.0003 to 0.0011. This was checked after the habit had been reported by others, so it is exploratory here. A full model of the hand needs both habits.
+
+**Independent replication ([issue 1](https://github.com/cjager13/Dorabella-cipher-tests/issues/1)).** Frostbyrne's [Short Cipher Ledger](https://github.com/Frostbyrne/short-cipher-ledger) (December 2026) reruns the main tests with separate code. Its consensus transcription is the same as this one on all 87 symbols. Figures below are that project's; apart from the posture blocks they have not been rerun here.
+
+- The half-turn habit replicates.
+- Simple substitution of clean English, French, German, Italian, Spanish or Latin is excluded. For English this does not survive misspelling: power is 83% with 5% of letters wrong and 48% with 10%, in line with the misread table above.
+- A letter carried by the *turn* from one symbol to the next is excluded in English, German and Latin. That idea had not been tested here.
+- Keys that rotate the symbols with a repeating pattern are excluded at periods 2 and 3, and not from period 5 up. The any-key shift tests here (PC, PD) cover period 3 only.
+- Homophonic ciphers cannot be tested by this kind of search. Power here is about 50% at the line, so the homophone results on this page should be read as untestable, not as evidence against.
+- Seven transcriptions compared there disagree, or have a gap, at nine symbols treated as certain here: 13, 22, 26, 29, 38, 51, 56, 57 and 69.
+
+**Two kinds of p-value.** The p-values on this page ask whether the Dorabella beats scrambled copies of itself. The Ledger also reports how often a real message scores as badly as the Dorabella does, which is the direct measure of whether an idea is excluded. The power columns here give a rough guide to that; later scripts will report both.
 
 ## Results, December 2026
 
@@ -296,6 +332,7 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | Script | Purpose |
 | --- | --- |
 | `Dorabella_nextthree.py` | Half-turns as word breaks, keys built for half-turns, and a model of the hand: 8 families |
+| `Dorabella_handtest.py` | H5: scores symbols drawn by volunteers, invented and enciphered, for the half-turn habit. Rules frozen before any volunteer |
 | `Dorabella_tolerant.py` | EN, ES: fixed keys with any symbol allowed to be one step out. Also 27 round-2 any-key families rerun on the consensus reading or with symbol 32 reopened, stopping early once the verdict is settled |
 
 ### Round 1 scripts
@@ -387,8 +424,8 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 | `python Dorabella_keywords.py` | a few minutes |
 | `python Dorabella_flag.py` | about an hour on 2 cores |
 | `python Dorabella_liszt.py` | seconds |
-| `python Dorabella_nextthree.py` | 10-16 h (estimate) |
-| `python Dorabella_tolerant.py --only EN ES` | a few minutes (estimate) |
+| `python Dorabella_nextthree.py` | 20.5 h |
+| `python Dorabella_tolerant.py --only EN ES` | under 2.5 h |
 | `python Dorabella_tolerant.py` | 1 to 1.5 days (estimate); longer if a family comes close to its line |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
@@ -416,12 +453,14 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 
 ## Open threads
 
-- **Half-turn pairs: the hand.** The cipher's one firm oddity. Every coding rule tested for it failed (round 3), so the writer's hand is the obvious candidate, though the Liszt fragment leans against it. A simulated hand can be tested now (English plus a habit of redrawing the last symbol turned round). Two more tests need material from outside: **H5**, people drawing a known message in Elgar's symbols, to see whether the habit arises naturally; and **H6**, Elgar's other ciphertexts, to see whether they share it.
-- **Running or ready to run:** half-turns as word breaks, keys that put the commonest English pairs on opposite shapes, and a simulated hand (`Dorabella_nextthree.py`); the error-tolerant test and the consensus reruns (`Dorabella_tolerant.py`). Half-turns as decoy symbols still needs a script.
+- **The hand has two habits.** A model that turns symbols to face the last one gives the half-turns but not the posture blocks. Next is a model with both, and an any-key search that allows for both.
+- **H5, volunteers.** People invent 87 symbols and encipher a set sentence; `Dorabella_handtest.py` scores them. This shows whether the habits arise with no cipher rule. **H6**, Elgar's other ciphertexts, would show whether they are his.
+- **Running:** 27 consensus reruns in `Dorabella_tolerant.py`. Half-turns as decoy symbols still needs a script.
+- **An unknown key with a wandering hand** (AD, AS) is only weakly tested: power 52% and 65%.
 - **Symbol 38 in line 3**, spaced like word gaps, but absent inside lines 1 and 2. Line 3 alone is too short to test (power 15-32%).
-- **Homophones, three alternating alphabets and any-key loop triples** cannot be ruled out by statistical search at this length (power at the 95th percentile 62-78%, 10% and 48%; less at their own lines).
+- **Homophones, three alternating alphabets and any-key loop triples** cannot be tested by statistical search at this length (power at the 95th percentile 62-78%, 10% and 48%; less at their own lines).
 - **A separate key for each line (L1)** would have very low power at 27-31 symbols a line; not run.
-- **A blind re-reading of all 87 symbols**, by two or three people who have not seen these results. This is now the most useful outside help: misread symbols are the main limit on what these tests can rule out.
+- **A blind re-reading of all 87 symbols**, by two or three people who have not seen these results. Published transcriptions differ at more places than the 10 treated as uncertain here. This is now the most useful outside help: misread symbols are the main limit on what these tests can rule out.
 
 ## Images
 
@@ -432,6 +471,7 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 - [Cipher Mysteries: Dorabella Cipher](https://ciphermysteries.com/other-ciphers/the-dorabella-cipher)
 - [Cipher Mysteries: The Dorabella cipher and Elgar's other little ciphertexts](https://ciphermysteries.com/2013/10/09/elgars-little-cipher)
 - [Wikipedia: Dorabella Cipher](https://en.wikipedia.org/wiki/Dorabella_Cipher)
+- Frostbyrne, [Short Cipher Ledger](https://github.com/Frostbyrne/short-cipher-ledger) (2026), and christophemarc, [Dorabella_Cipher](https://github.com/christophemarc/Dorabella_Cipher) (2026)
 - Hauer, Choi, Sundar, Hindle, Smallwood and Kondrak, [Experimental Analysis of the Dorabella Cipher with Statistical Language Models](https://ecp.ep.liu.se/index.php/histocrypt/article/download/159/115) (HistoCrypt 2021)
 - Hauer, Choi, Hindle, Smallwood and Kondrak, [Dorabella Cipher as Musical Inspiration](https://arxiv.org/abs/2509.17950) (2025): the consensus transcription
 - [Benzedrine: Clues to the Dorabella Cipher](https://www.benzedrine.ch/dorabella.html) and [dCode](https://www.dcode.fr/dorabella-cipher): the notebook-key reading
