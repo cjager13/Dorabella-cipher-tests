@@ -9,7 +9,7 @@ Dorabella HAND TEST (H5): do people drawing Elgar's symbols turn them round with
 It takes seconds, so there is nothing to resume. Needs only numpy.
 
 HOW TO COLLECT
-  Give each volunteer the one-page sheet, a pen and blank paper. Do not mention half-turns, Elgar or
+  Give each volunteer "Symbol Writing Score Sheet.pdf" (two pages, one box per symbol) and a pen. Do not mention half-turns, Elgar or
   the Dorabella until everyone has finished. Use numbers, not names. Five volunteers or more.
   Type each page as codes, as in Dorabella_transcription.csv: loops (1-3), then the way it opens
   (1 up, 2 up-right, 3 right, 4 down-right, 5 down, 6 down-left, 7 left, 8 up-left). ? = unreadable.
@@ -42,6 +42,10 @@ p < 0.05 / 2 = 0.025.
   For information only: same-loop half-turns, pairs on one axis, and "posture blocks" (the fewest
   crossings between two groups of four directions, over all 35 ways to split the eight; the Dorabella has
   18). Posture blocks were reported by christophemarc and confirmed by Frostbyrne (GitHub issue 1).
+  Change of 24 December 2026, before anything had been scored: the blank-paper sheet became a printed
+  form with 87 boxes for each part, because a first trial on blank paper lost count. The message, the
+  tests and the line are the same. That trial is a pilot and is not scored or pooled. Drawing in boxes
+  may weaken a habit that depends on flowing handwriting, so a miss here says less than a pass.
   Pooled results treat these volunteers as given: one person with a strong habit can carry a test, so
   each person is listed.
 """

@@ -2,7 +2,7 @@
 
 Fair statistical tests of Edward Elgar's 1897 Dorabella cipher.
 
-**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 18 in December 2026: all but four of the key searches score no better than scrambled copies, and none of the four reads. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. Each script already divides its 0.05 among its families, so about 40 script runs would be expected to give about two such passes by chance; four or more happens about 14% of the time, and two of the four are the same cluster in line 1.
+**Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 18 in December 2026: all but four of the key searches score no better than scrambled copies, and none of the four reads. A further 27 any-key families were rerun on the consensus reading of the symbols, and none passed. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. Each script already divides its 0.05 among its families, so about 40 script runs would be expected to give about two such passes by chance; four or more happens about 14% of the time, and two of the four are the same cluster in line 1.
 
 **What "chance" means here.** It means the test found no message of the kind it looks for, not that there is no message. A clean English message with one symbol per letter is ruled out. A badly garbled one is not: see [Review, 22-23 December 2026](#review-22-23-december-2026).
 
@@ -19,6 +19,8 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 **Review, 22-23 December 2026.** A second review of every script found no coding error that hides a solution, but corrected how several things were reported, and led to a new error-tolerant test and to reruns on the consensus reading; see [Review, 22-23 December 2026](#review-22-23-december-2026).
 
 **23 December 2026.** Ten more families, none past its line. An English message in Elgar's notebook key, or in any of the 4,096 keys that walk the alphabet round the eight directions, is ruled out even if about a third of the symbols are one step out. An independent audit of this and other projects agrees with the main results; see [Results, 23 December 2026](#results-23-december-2026).
+
+**25 December 2026.** All 27 consensus reruns are finished and none passes. The crib result that had crossed its line in October (WELLS, p = 0.009) is now at chance (p = 0.12); see [Results, 25 December 2026](#results-25-december-2026-the-consensus-reruns).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -66,7 +68,49 @@ Most p-values from round 2 on were recalculated from the saved `state.json` file
 - **Symbol 32.** Round 1 did try reading 11 there; round 2 did not.
 - **The scoring text.** The round 2 runs started between 1 and 8 October 2026 (`Dorabella_three.py`, `Dorabella_date.py`, `Dorabella_styles.py`, `Dorabella_cribs.py` and the quotation tests) were scored with a different `english.txt` from the one in this repository. Each run was consistent wherever it could be checked, so its p-values stand, but its raw scores cannot be reproduced exactly from the files here. Runs from 9 October on can.
 
-**New scripts.** `Dorabella_nextthree.py` and `Dorabella_tolerant.py` were each written and frozen before touching the cipher. Finished results follow; of the 27 consensus reruns in `Dorabella_tolerant.py`, the first eight are done and all at chance (CK 0.76, PE 0.72, H2 0.40, H3 0.77, HF 0.65, ST 0.41, NT 0.15, DT 0.68; line 0.00093). PE, H2 and HF have too little power to say much. The other 19 will be added when they end.
+**New scripts.** `Dorabella_nextthree.py` and `Dorabella_tolerant.py` were each written and frozen before touching the cipher. Both runs are finished; results follow.
+
+## Results, 25 December 2026: the consensus reruns
+
+`Dorabella_tolerant.py` repeated 27 families that search for a key, this time on the consensus reading of the symbols (or, for S1-S5, E1-E3, CA and CB, with symbol 32 reopened). The line is 0.05 / 54 = 0.00093. **None passes.** A family stopped once 10 copies had done as well as the Dorabella, with at least 100 copies run.
+
+| Family | p before | p now | Power (95th percentile, 0 to 6 misreads) | Verdict |
+| --- | --- | --- | --- | --- |
+| CK: Circle-and-cross keys | 0.35 | 0.76 | 100% | Chance |
+| PE: Three alphabets in turn | 0.87 | 0.72 | 8% | Inconclusive: low power |
+| H2: Up to 2 symbols a letter | 0.37 | 0.40 | 45% | Inconclusive: low power |
+| H3: Up to 3 symbols a letter | 0.63 | 0.77 | 68% | Chance |
+| HF: Homophones for common letters | 0.30 | 0.65 | 45% | Inconclusive: low power |
+| ST: Scales as a transposition, any key | 0.72 | 0.41 | 98% | Chance |
+| NT: Birthdays, ages: transposition, any key | 0.12 | 0.15 | 88% | Chance |
+| DT: Date as a transposition, any key | 0.77 | 0.68 | 95% | Chance |
+| OT: Note names: transposition, any key | 0.41 | 0.61 | 98% | Chance |
+| S1: Vowels dropped | 0.88 | 0.68 | 92% | Chance |
+| S2: Words backwards | 0.26 | 0.12 | 88% | Chance |
+| S3: Phonetic spelling | 0.62 | 0.39 | 100% | Chance |
+| S4: First letters of words | 0.66 | 0.57 | 80% | Chance |
+| S5: Pig Latin | 0.33 | 0.29 | 100% | Chance |
+| E1: No AND | 0.26 | 0.33 | 90% | Chance |
+| E2: Elgar's shorthand | 0.36 | 0.51 | 85% | Chance |
+| E3: Elgar's own voice | 0.30 | 0.088 | 92% | Chance |
+| OA: Note names: shifts or turns, any key | 0.91 | 0.66 | 100% | Chance |
+| SA: Scales as shifts or turns, any key | 0.86 | 0.77 | 90% | Chance |
+| NA: Birthdays, ages: shifts or turns, any key | 0.048 | 0.23 | 85% | Chance |
+| DA: Date as shifts or turns, any key | 0.38 | 0.61 | 70% | Chance |
+| T3: Transposition, any key | 0.35 | 0.089 | 95% | Chance |
+| PD: Any key plus period-3 symbol turns | 0.64 | 0.32 | 95% | Chance |
+| PC: Any key plus period-3 letter shift | 0.41 | 0.0068 | 85% | Chance |
+| TB: Transposition variants, any key | 0.84 | 0.81 | 100% | Chance |
+| CA: Cribs, first list | 0.37 | 0.15 | 80% | Chance |
+| CB: Cribs, religious words and places | 0.009 | 0.12 | 85% | Chance |
+
+- **PC, p = 0.0068, is the lowest and is a miss.** Among 27 tests, one p-value this low turns up by chance about 17% of the time. The decrypt does not read ("FORT UND YOU ... LIE NO KEN PUTS ..."). An exploratory check afterwards found that the score needed some luck: the search reaches it in 16 of 40 tries, and about a quarter of the copies match a typical try.
+- **The crib WELLS has gone.** CB passed its line in October (p = 0.009) and is now at 0.12, with a different best crib (POWELL). The rerun differs in two ways: symbol 32 may be read as 11, and it is scored with the `english.txt` in this repository. The follow-up crib check has not been rerun.
+- **Birthdays (NA), p = 0.048 before, is now 0.23.**
+- Only one of the 27 is below 0.05, about what chance gives.
+- The homophone families (H2, H3, HF) are best read as untestable at this length.
+
+The last families were finished with `Dorabella_tolerant2.py`, a compiled version that draws the same random numbers and gives the same scores; it repeated the first 56 PC copies exactly before taking over.
 
 ## Results, 23 December 2026
 
@@ -334,6 +378,7 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | `Dorabella_nextthree.py` | Half-turns as word breaks, keys built for half-turns, and a model of the hand: 8 families |
 | `Dorabella_handtest.py` | H5: scores symbols drawn by volunteers, invented and enciphered, for the half-turn habit. Rules frozen before any volunteer |
 | `Dorabella_tolerant.py` | EN, ES: fixed keys with any symbol allowed to be one step out. Also 27 round-2 any-key families rerun on the consensus reading or with symbol 32 reopened, stopping early once the verdict is settled |
+| `Dorabella_tolerant2.py` | The same run with the slow searches compiled, about 24 times faster (needs `Dorabella_tolerant.py` and the free package numba). Same results, same `tolerant_out/` folder |
 
 ### Round 1 scripts
 
@@ -426,7 +471,7 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 | `python Dorabella_liszt.py` | seconds |
 | `python Dorabella_nextthree.py` | 20.5 h |
 | `python Dorabella_tolerant.py --only EN ES` | under 2.5 h |
-| `python Dorabella_tolerant.py` | 1 to 1.5 days (estimate); longer if a family comes close to its line |
+| `python Dorabella_tolerant.py` | 26.3 h in all, the end of it with the faster `Dorabella_tolerant2.py` |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
 | `python Dorabella_numbers.py` | 1.6 h |
@@ -455,7 +500,7 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 
 - **The hand has two habits.** A model that turns symbols to face the last one gives the half-turns but not the posture blocks. Next is a model with both, and an any-key search that allows for both.
 - **H5, volunteers.** People invent 87 symbols and encipher a set sentence; `Dorabella_handtest.py` scores them. This shows whether the habits arise with no cipher rule. **H6**, Elgar's other ciphertexts, would show whether they are his.
-- **Running:** 27 consensus reruns in `Dorabella_tolerant.py`. Half-turns as decoy symbols still needs a script.
+- **Half-turns as decoy symbols** still needs a script.
 - **An unknown key with a wandering hand** (AD, AS) is only weakly tested: power 52% and 65%.
 - **Symbol 38 in line 3**, spaced like word gaps, but absent inside lines 1 and 2. Line 3 alone is too short to test (power 15-32%).
 - **Homophones, three alternating alphabets and any-key loop triples** cannot be tested by statistical search at this length (power at the 95th percentile 62-78%, 10% and 48%; less at their own lines).

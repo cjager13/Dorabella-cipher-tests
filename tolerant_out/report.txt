@@ -1,0 +1,415 @@
+DORABELLA TOLERANT TEST AND CONSENSUS RERUNS
+Dorabella_tolerant2.py (same searches and random numbers, compiled) took over: PC after 5 real, 20 planted, 56 copies; TB after 3 real, 0 planted, 0 copies; CA after 0 real, 0 planted, 0 copies; CB after 0 real, 0 planted, 0 copies
+started 2026-12-23T15:43:20-07:00   written 2026-12-25T10:02:14-07:00
+compute time 26h 16m 56.8s   sessions 7
+KEY: Elgar's NOTEBOOK key (ABC DEF GHI KLM NOP QRS TUW XYZ round directions 3,4,5,6,7,8,1,2; 1 loop = first letter)
+TRANSCRIPTION: consensus reading (Hauer et al. 2025): symbols 23, 32, 34, 85, 86 read 14, 11, 12, 14, 12
+Families S1-S5, E1-E3, CA and CB instead choose the uncertain symbols (now including 32) in the search.
+
+A miss means no message OF THAT KIND, with about that many misread symbols. It does not mean no message.
+
+================================================================================================================
+PART A  THE ERROR-TOLERANT TEST   (line p < 0.01250; pair-preserving copies)
+================================================================================================================
+fam    p now p before  copies as good   power by misread symbols    0    5   10   15   20   25   verdict
+EN    0.9895        -    2000    1979                            100% 100% 100% 100% 100% 100%   No sign of a message of this kind
+ES    0.8086        -    2000    1617                            100% 100% 100% 100% 100% 100%   No sign of a message of this kind
+Power: share of planted messages past the pass line.
+
+================================================================================================================
+PART B  THE CONSENSUS RERUNS   (line p < 0.00093; pair-preserving copies)
+================================================================================================================
+fam    p now p before  copies as good   power by misread symbols    0    2    4    6   verdict
+CK    0.7624     0.35     100      76                            100% 100% 100% 100%   No sign of a message of this kind
+PE    0.7228     0.87     100      72                             10%  10%   0%  10%   INCONCLUSIVE: power too low
+H2    0.3960     0.37     100      39                             50%  80%  20%  30%   INCONCLUSIVE: power too low
+H3    0.7723     0.63     100      77                             70%  70%  60%  70%   No sign of a message of this kind
+HF    0.6535      0.3     100      65                             80%  60%  40%   0%   INCONCLUSIVE: power too low
+ST    0.4059     0.72     100      40                            100% 100% 100%  90%   No sign of a message of this kind
+NT    0.1485     0.12     100      14                             90%  80% 100%  80%   No sign of a message of this kind
+DT    0.6832     0.77     100      68                            100% 100% 100%  80%   No sign of a message of this kind
+OT    0.6139     0.41     100      61                            100% 100% 100%  90%   No sign of a message of this kind
+S1    0.6832     0.88     100      68                            100% 100% 100%  70%   No sign of a message of this kind
+S2    0.1188     0.26     100      11                            100% 100%  80%  70%   No sign of a message of this kind
+S3    0.3861     0.62     100      38                            100% 100% 100% 100%   No sign of a message of this kind
+S4    0.5743     0.66     100      57                            100%  90%  70%  60%   No sign of a message of this kind
+S5    0.2871     0.33     100      28                            100% 100% 100% 100%   No sign of a message of this kind
+E1    0.3267     0.26     100      32                            100%  80% 100%  80%   No sign of a message of this kind
+E2    0.5149     0.36     100      51                            100% 100%  80%  60%   No sign of a message of this kind
+E3    0.0880      0.3     124      10                            100% 100% 100%  70%   No sign of a message of this kind
+OA    0.6634     0.91     100      66                            100% 100% 100% 100%   No sign of a message of this kind
+SA    0.7723     0.86     100      77                            100% 100%  80%  80%   No sign of a message of this kind
+NA    0.2277    0.048     100      22                             80% 100% 100%  60%   No sign of a message of this kind
+DA    0.6139     0.38     100      61                             80%  80%  60%  60%   No sign of a message of this kind
+T3    0.0894     0.35     122      10                            100% 100% 100%  80%   No sign of a message of this kind
+PD    0.3168     0.64     100      31                            100%  80% 100% 100%   No sign of a message of this kind
+PC    0.0068     0.41    1610      10                            100%  80%  80%  80%   No sign of a message of this kind
+TB    0.8119     0.84     100      81                            100% 100% 100% 100%   No sign of a message of this kind
+CA    0.1485     0.37     100      14                            100% 100%  80%  40%   No sign of a message of this kind
+CB    0.1188    0.009     100      11                            100%  80% 100%  60%   No sign of a message of this kind
+Power: share of planted messages above the copies' 95th percentile. The details give the share above every copy.
+
+----------------------------------------------------------------------------------------------------------------
+EN  notebook key, any symbol may be one step out
+----------------------------------------------------------------------------------------------------------------
+real -13.793 (seeds -13.793)
+copies 2000: mean -13.365, 95th percentile -13.037, best -12.574
+planted 120: 100% past the line, 100% above the 95th percentile
+best decrypt [-13.793] forward; symbols moved one step: 1, 2, 6, 8, 12, 13, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 34, 37, 38, 39, 40, 43, 44, 45, 48, 49, 50, 51, 53, 55, 56, 57, 58, 59, 69, 70, 71, 74, 76, 80, 81, 83, 85, 86 (48)
+    ESECALTZKYFONDOFORESSOATBADIS
+    TOTHACKOFHOREEDNTRIUERSTDANNA
+    ISESHUSEDUSKWEREUNSGCMDSECATC
+    words: e SEC ALT zky FOND ofo RES SOA TBA DIST ot HACK ofho REED nt RIUERS td ANNA isesh USE DUSK WERE unsgcmdse CAT c
+
+----------------------------------------------------------------------------------------------------------------
+ES  4,096 spoke-walk keys, any symbol may be one step out
+----------------------------------------------------------------------------------------------------------------
+real -11.979 (seeds -11.979)
+copies 2000: mean -11.876, 95th percentile -11.673, best -11.355
+planted 120: 100% past the line, 100% above the 95th percentile
+best decrypt [-11.979] each line reversed; symbols moved one step: 5, 6, 9, 10, 11, 14, 19, 21, 24, 26, 27, 28, 32, 33, 34, 36, 37, 41, 47, 48, 50, 52, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 68, 71, 74, 75, 77, 78, 82, 86 (40); key 287: A Z W S N K G D B Y U R O L H E C X T Q P M I F
+    FTSAYASEMILEEPENDEPUNTALSTRIU
+    ITANGANDIBLETHADNORHERTONTALD
+    EATASTOINITSIDERERINCESOFERFR
+    words: ft SAY a SEMI LEE p END epuntals TRI ui TAN g AND ib LET HADN or HER TON talde ATA stoinit SIDE rer INC esoferfr
+
+----------------------------------------------------------------------------------------------------------------
+CK  circle-and-cross keys, no search
+----------------------------------------------------------------------------------------------------------------
+real -14.255 (seeds -14.255)
+copies 100 (stopped early by the rule): mean -14.132, 95th percentile -13.865, best -13.460
+planted 40: 100% above every copy, 100% above the 95th percentile
+best decrypt [-14.255] boustrophedon A; Elgar groups | ABC@3v DEF@5^ GHI@1v JKL@7v MNO@4^ PQR@2v STU@8v WXY@6^
+    BINACEIAWQOTUMTFTTEIITMRQRDOS
+    SORWWRMUSHETOTIUDENTTNAXWAREI
+    TINSEHSNMHGDSNTEHUSDAIDSEAMRA
+    words: BIN ACE IAW qotum TFT teiitmrqr DOS sorwwrmu SHE totiud ENT tnax WARE it INS ehsnmhgdsnteh USD AIDS eamra
+
+----------------------------------------------------------------------------------------------------------------
+PE  three alphabets in turn
+----------------------------------------------------------------------------------------------------------------
+real -9.294 (seeds -9.331, -9.329, -9.289, -9.294, -9.071)
+copies 100 (stopped early by the rule): mean -9.232, 95th percentile -9.034, best -8.893
+planted 40: 0% above every copy, 8% above the 95th percentile
+best decrypt [-9.071] forward, cycle restarts each line 
+    OWSLITISEEFORTOKNOWWHATWEHAUE
+    INGWHISAIDNODDARROUNTHERTHESH
+    UNDETHESTONCESADDREALWANDITHI
+    words: ows LIT i SEE FORT o KNOW WHAT we HAUE ING whi SAID n ODD arrount HER THE sh UND eth EST ONCE s ADD REAL w AND ithi
+
+----------------------------------------------------------------------------------------------------------------
+H2  up to 2 symbols a letter
+----------------------------------------------------------------------------------------------------------------
+real -9.586 (seeds -9.653, -9.586, -9.586, -9.586, -9.586)
+copies 100 (stopped early by the rule): mean -9.628, 95th percentile -9.455, best -9.379
+planted 40: 35% above every copy, 45% above the 95th percentile
+best decrypt [-9.586] each line reversed; T x2, S x2, R x2, O x2, N x2, I x2, E x2, D x2, A x2
+    ONSADATESSTEEMETIENDREDTHERSI
+    ONARRATIONTENEDISTREEREAREATD
+    EDEATETOSSESOINTEROSONTRONTOR
+    words: ONS a DATES s TEE MET i END r EDT HERS ION ar RATIO n TEN e DIS TREE REAR EAT dede ATE tosseso INTER o SON tr ONTO r
+
+----------------------------------------------------------------------------------------------------------------
+H3  up to 3 symbols a letter
+----------------------------------------------------------------------------------------------------------------
+real -9.390 (seeds -9.408, -9.390, -9.380, -9.442, -9.358)
+copies 100 (stopped early by the rule): mean -9.304, 95th percentile -9.129, best -9.065
+planted 40: 55% above every copy, 68% above the 95th percentile
+best decrypt [-9.358] each line reversed; T x3, S x3, H x3, E x3, A x3, R x2
+    ERSIAINESSTEEMENTERATESTHERSH
+    ERITTINTEATERESTSTREEREATEITS
+    ESEINETESSESETATERESHANREATER
+    words: ersi AIN ess TEE m ENTER a TEST HERS HER ITTIN t EATER EST s TREE re ATE ITS esei NET essese TATE re SHAN r EATER
+
+----------------------------------------------------------------------------------------------------------------
+HF  homophones for common letters
+----------------------------------------------------------------------------------------------------------------
+real -9.464 (seeds -9.519, -9.464, -9.474, -9.455, -9.455)
+copies 100 (stopped early by the rule): mean -9.412, 95th percentile -9.206, best -8.938
+planted 40: 12% above every copy, 45% above the 95th percentile
+best decrypt [-9.455] each line reversed; T x3, E x3, S x2, N x2, I x2, A x2
+    ONSATATESSTEEMETIENTLEDTHERSI
+    ONALLATIONTENEDISTREEREALEATD
+    EDEATETOSSESOINTEROSENTRONTOR
+    words: ONS a TATE ss TEE MET i ENT l EDT HERS ION ALL a TION TEN e DIS TREE REAL EAT dede ATE tosseso INTER o SENT r ONTO r
+
+----------------------------------------------------------------------------------------------------------------
+ST  scales as a transposition, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.658 (seeds -11.514, -11.658, -11.812, -11.692, -11.562)
+copies 100 (stopped early by the rule): mean -11.698, 95th percentile -11.406, best -11.298
+planted 40: 92% above every copy, 98% above the 95th percentile
+best decrypt [-11.514] 1222122 (Phrygian steps) | columnar width 7 (inverse)
+    CTISNMYHUAYASSIDANGIUESITANEW
+    LORAMHOAUROFULLYTHUSEOLDHSORT
+    ASAIEKEDINANDRASTOTABOOKMEYEM
+    words: ct ISN myhuayassi DAN GIUES ita NEW lo RAM hoauro FULLY THUS e OLD h SORT asaiekedin AND rastota BOOK m EYE m
+
+----------------------------------------------------------------------------------------------------------------
+NT  birthdays, ages: transposition, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.468 (seeds -11.476, -11.400, -11.631, -11.468, -11.406)
+copies 100 (stopped early by the rule): mean -11.609, 95th percentile -11.401, best -11.204
+planted 40: 85% above every copy, 88% above the 95th percentile
+best decrypt [-11.400] 2657 (Elgar D M YY) | columnar width 4
+    PFMYOUCATGOYOYMEABOARHEDNOTHR
+    OSETOLINTHALSTSUTCHOOIDISEDTH
+    IAERTRAISSOQUINDMORNAMALLEYUS
+    words: pfm YOU CAT goyoymeaboarhed NOT h ROSE tol INT halstsut CHO oi DIS EDT hiaertraissoqu IND mor NAM ALLEY us
+
+----------------------------------------------------------------------------------------------------------------
+DT  date as a transposition, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.648 (seeds -11.767, -11.700, -11.593, -11.593, -11.648)
+copies 100 (stopped early by the rule): mean -11.577, 95th percentile -11.336, best -11.223
+planted 40: 95% above every copy, 95% above the 95th percentile
+best decrypt [-11.593] 7141897 (M D YYYY) | columnar width 7 (inverse)
+    DWINCHSEOUESSHEDBZDUNDASENAIT
+    PRECOLUTETFULHRROUSIRATOSTBEL
+    IEDASBYANENDEBLITISTEMYCATCHA
+    words: dw INCH SEO ues SHED bzd UND a SEN ait PRE COL utetfulhrrousi RAT ostbe LIE DAS byan END eb LIT i STEM y CATCH a
+
+----------------------------------------------------------------------------------------------------------------
+OT  note names: transposition, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.671 (seeds -11.703, -11.624, -11.671, -11.659, -11.720)
+copies 100 (stopped early by the rule): mean -11.646, 95th percentile -11.391, best -11.316
+planted 40: 98% above every copy, 98% above the 95th percentile
+best decrypt [-11.624] 0654321 (A notes down) | columnar width 7
+    CTSSENOONDERMYMIFTASNORETOHIR
+    LSFLEWHOUSOLOSSMADDETFSKYAYHE
+    MORAKSLSTHEFASITINGMYBRDLEATL
+    words: ctsse NOON DER mymiftas NOR etohirls FLEW houso LOSS m ADD etf SKY ayhemoraksls THE fa SIT ING mybrdl EAT l
+
+----------------------------------------------------------------------------------------------------------------
+S1  vowels dropped
+----------------------------------------------------------------------------------------------------------------
+real -10.905 (seeds -10.905, -10.957, -10.756, -10.756, -10.953)
+copies 100 (stopped early by the rule): mean -10.854, 95th percentile -10.708, best -10.617
+planted 40: 88% above every copy, 92% above the 95th percentile
+best decrypt [-10.756] fully reversed; alternates used at [10, 24, 25, 67, 85]
+    NKONTHSUNSHFRTLWHSPRSWHRTHWHC
+    MAAMOFHRTLCLDFSTWLLWNGANDTFLD
+    HCSMYDSLUUTLLBLOFLCYANDTKNWUY
+    words: nkonth SUN shfrtlwhsprswhrthwhcmaamofhrtlcldfstwllwng AND tfldhcsmy DSL uutllbloflcy AND tknwuy
+
+----------------------------------------------------------------------------------------------------------------
+S2  words backwards
+----------------------------------------------------------------------------------------------------------------
+real -10.897 (seeds -10.888, -11.014, -10.897, -10.801, -11.149)
+copies 100 (stopped early by the rule): mean -11.053, 95th percentile -10.798, best -10.633
+planted 40: 88% above every copy, 88% above the 95th percentile
+best decrypt [-10.801] forward; alternates used at [25, 34, 67, 86]
+    GSDABTCALPREHWEMEETSSENIGINRO
+    CEHTIALYADEEDTNHCERETUOHWILLI
+    RODOTUODNUFNODETUHONASNOTANIA
+    words: gsdabt CAL PRE hwe MEETS SEN iginrocehtialyade EDT nhc ERE tuoh WILL iro DOT uodnuf NODE tu HON ASN o TAN ia
+
+----------------------------------------------------------------------------------------------------------------
+S3  phonetic spelling
+----------------------------------------------------------------------------------------------------------------
+real -10.960 (seeds -11.087, -10.960, -11.123, -10.883, -10.922)
+copies 100 (stopped early by the rule): mean -10.998, 95th percentile -10.757, best -10.597
+planted 40: 100% above every copy, 100% above the 95th percentile
+best decrypt [-10.883] forward; alternates used at [25, 34, 67, 78]
+    YDRAWNKAMPLITHIFIINDDISEYESLO
+    KITNEAMBARIIRNSTKILINGOTHEMME
+    LORONGORSGUSORINGTOHADSONASWA
+    words: y DRAWN k AMP LIT hifi IND DIS EYES lo KIT neam BAR iirnstkil ING o THEM MEL o RON gorsguso RING to HAD SON aswa
+
+----------------------------------------------------------------------------------------------------------------
+S4  first letters of words
+----------------------------------------------------------------------------------------------------------------
+real -10.895 (seeds -10.851, -10.921, -10.895, -10.859, -10.965)
+copies 100 (stopped early by the rule): mean -10.886, 95th percentile -10.776, best -10.698
+planted 40: 80% above every copy, 80% above the 95th percentile
+best decrypt [-10.851] fully reversed; alternates used at [10, 25, 34, 67, 86]
+    HMWHAIWFHWIBLATSIWNLWSILAISIC
+    MOOMPBILATCTDBWASTTSHEOHMABTD
+    ICWMGMWTFFATTRTPBTCGOHDAUHSFG
+    words: (initials)
+
+----------------------------------------------------------------------------------------------------------------
+S5  pig Latin
+----------------------------------------------------------------------------------------------------------------
+real -13.280 (seeds -13.280, -13.161, -13.411, -13.228, -13.490)
+copies 100 (stopped early by the rule): mean -13.372, 95th percentile -13.051, best -12.999
+planted 40: 100% above every copy, 100% above the 95th percentile
+best decrypt [-13.161] forward; alternates used at [23, 25, 34, 67, 78, 85, 86]
+    LFYIXTNIMPSERCEDEETFFECOLOUSA
+    NERTOIMBIYEEYTURNESETHARCOMMO
+    SAYATHAYUHQUAYETHRACIFUATICOI
+    words: lfyixtnimp SER ce DEE tff ECO LOU SANE rtoimbiyeey TURN e SET har COMM o SAY at HAY uhqua YET hracifu ATI coi
+
+----------------------------------------------------------------------------------------------------------------
+E1  no AND
+----------------------------------------------------------------------------------------------------------------
+real -10.957 (seeds -10.933, -11.023, -10.974, -10.943, -10.957)
+copies 100 (stopped early by the rule): mean -11.006, 95th percentile -10.780, best -10.567
+planted 40: 88% above every copy, 90% above the 95th percentile
+best decrypt [-10.933] fully reversed; alternates used at [67, 86]
+    AINATONSANOHUTEDONGUNDOUTODOW
+    ILLICHOUTEWERHNTDEEDAYLARTHER
+    OWNIFINESSTEEMECHEWFLARTBADSP
+    words: ai NATO n SAN ohute DON g UNDO utodo WILL ich OUT ewerhnt DEE DAY l ART HERO wni FINE ss TEE me CHE wfl ART b ADS p
+
+----------------------------------------------------------------------------------------------------------------
+E2  Elgar's shorthand
+----------------------------------------------------------------------------------------------------------------
+real -10.976 (seeds -10.991, -10.803, -10.777, -10.976, -11.028)
+copies 100 (stopped early by the rule): mean -10.965, 95th percentile -10.743, best -10.652
+planted 40: 85% above every copy, 85% above the 95th percentile
+best decrypt [-10.777] fully reversed; alternates used at [10, 34, 67, 86]
+    AINATONSANOHUTEDONGUNDOUTODOR
+    ILLIWHOUTERECHNTDEEDAYLAITHEC
+    ORNIFINESSTEEMEWHERPLACTBADSP
+    words: ai NATO n SAN ohute DON g UNDO utodor ILL iwh OUTER echnt DEE DAY lai THE CORN i FINE ss TEE mewh ERP l ACT b ADS p
+
+----------------------------------------------------------------------------------------------------------------
+E3  Elgar's own voice
+----------------------------------------------------------------------------------------------------------------
+real -10.790 (seeds -10.790, -10.790, -10.627, -10.938, -10.667)
+copies 124 (stopped early by the rule): mean -10.984, 95th percentile -10.766, best -10.587
+planted 40: 92% above every copy, 92% above the 95th percentile
+best decrypt [-10.627] fully reversed; alternates used at [23, 25, 78, 85]
+    OCTOSAYDOTAHUSELAYBUTLAUSALAR
+    INNITHAUSEREWHYSLEELOGNOWSHEW
+    ARYIFITEDDSEEMETHERKNOWSCOLDF
+    words: OCT o SAY DOT ah USE LAY BUT l AUS ALA r INN itha USER e WHY s LEE LOG NOW SHE WAR yifi TED d SEEM et HER KNOWS COLD f
+
+----------------------------------------------------------------------------------------------------------------
+OA  note names: shifts or turns, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.901 (seeds -11.901, -11.854, -11.914, -11.901, -11.786)
+copies 100 (stopped early by the rule): mean -11.837, 95th percentile -11.552, best -11.369
+planted 20: 100% above every copy, 100% above the 95th percentile
+best decrypt [-11.786] 4560123 (E notes up) | loop step - | runs through
+    MYROOPHQZNIESLEASSAYWERUNCTIS
+    KSHANOFFOREBRATEHELSADBEINGFN
+    IBLETHERLHHASISTHSBPMWASPOINO
+    words: myroophqzniesleas SAY we RUN ctisk SHAN of FOR eb RATE hel SAD BEING fnib LET HER lh HAS IST hsbpmw ASP oino
+
+----------------------------------------------------------------------------------------------------------------
+SA  scales as shifts or turns, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.561 (seeds -11.663, -11.472, -11.561, -11.500, -11.561)
+copies 100 (stopped early by the rule): mean -11.437, 95th percentile -11.105, best -10.842
+planted 20: 85% above every copy, 90% above the 95th percentile
+best decrypt [-11.472] 2221221 (Lydian steps) | loop step - | restarts each line
+    ZYSXXMHADPLIRSITIEMYKILOFOULE
+    NINTOACCASEISTURNEWITHERSODCO
+    WESEMBESSHBURSITHREMAYMEMASOA
+    words: zysxxm HAD pl IRS i TIE mykilo FOUL en INTO ac CASE is TURN e WIT HERS odc OWE sembesshbur SIT hre MAY MEM a SOA
+
+----------------------------------------------------------------------------------------------------------------
+NA  birthdays, ages: shifts or turns, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.544 (seeds -11.544, -11.261, -11.498, -11.564, -11.592)
+copies 100 (stopped early by the rule): mean -11.649, 95th percentile -11.448, best -11.202
+planted 20: 70% above every copy, 85% above the 95th percentile
+best decrypt [-11.261] 27,31,29 (line lengths reversed) | loop step + | restarts each line
+    UYSBUTLXPOSEENEDIEMYCANFOODWE
+    LIGMOURPUNIENDDEHEWITHEISOPRO
+    NINETHESSGHTESADLEEDBYDIDUSOU
+    words: uys BUT lxpo SEEN e DIE my CAN FOOD weligm OUR p UNI END dehe WITH e ISO PRO NINE THE ssghte SAD LEE dby DID usou
+
+----------------------------------------------------------------------------------------------------------------
+DA  date as shifts or turns, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.422 (seeds -11.516, -11.422, -11.357, -11.357, -11.435)
+copies 100 (stopped early by the rule): mean -11.384, 95th percentile -11.126, best -11.011
+planted 20: 65% above every copy, 70% above the 95th percentile
+best decrypt [-11.357] 7,14,97 (M,D,YY) | loop step - | restarts each line
+    KFROOTAKLYREDNEWDETFMENCYISNE
+    ADATIOLLORDERSSDUENDTHEDPILLI
+    NGRETHERPAUSERESHDESOFSGSOPIO
+    words: kf ROOT akly RED NEW detf MEN cy ISN EAD ATI oll ORDERS sdu END THE d PILL ING ret HER PAUSE RES h DES ofsgsopio
+
+----------------------------------------------------------------------------------------------------------------
+T3  transposition, any key
+----------------------------------------------------------------------------------------------------------------
+real -10.966 (seeds -10.966, -11.069, -10.966, -10.955, -11.001)
+copies 122 (stopped early by the rule): mean -11.148, 95th percentile -10.923, best -10.799
+planted 20: 95% above every copy, 95% above the 95th percentile
+best decrypt [-10.955] lines in order 1r 3r 2r 
+    ORFICINESSTEEMENGERCLAWTHADSP
+    AINATOFSAFOGUTEDOFBUNDOUTODOR
+    ILLINGOUTEREWGFTDEEDAYLAITWEW
+    words: ORF iciness TEE m ENG erc LAW t HAD SPAIN atofsa FOG u TED ofb UNDO utodor ILL ING OUTER ewgft DEE DAY laitwew
+
+----------------------------------------------------------------------------------------------------------------
+PD  any key + period-3 symbol turns
+----------------------------------------------------------------------------------------------------------------
+real -11.111 (seeds -11.176, -11.111, -11.111, -11.111, -10.979)
+copies 100 (stopped early by the rule): mean -11.156, 95th percentile -10.945, best -10.796
+planted 20: 90% above every copy, 95% above the 95th percentile
+best decrypt [-10.979] fully reversed, cycle runs through turns none | none | none
+    AINATOFSAFOGUTEDOFBUNDOUTODOR
+    ILLINGOUTEREWGFTDEEDAYLAITWEW
+    ORFICINESSTEEMENGERCLAWTHADSP
+    words: ai NATO fsa FOG u TED ofb UNDO utodor ILL ING OUTER ewgft DEE DAY laitwew ORF iciness TEE m ENG erc LAW th ADS p
+
+----------------------------------------------------------------------------------------------------------------
+PC  any key + period-3 letter shift
+----------------------------------------------------------------------------------------------------------------
+real -10.829 (seeds -10.816, -11.308, -10.829, -10.829, -11.301)
+copies 1610 (stopped early by the rule): mean -11.277, 95th percentile -11.005, best -10.670
+planted 20: 75% above every copy, 85% above the 95th percentile
+best decrypt [-10.816] forward, cycle restarts each line shifts 0,4,0
+    FORTUNDYOUMEWNELIENOKENPUTSHE
+    DIDNTTOFTRIERRSWHEHINGEWITOOT
+    HARENGERILYSERERGWESTOSARTITT
+    words: FORT UND YOU mewne LIE no KEN PUTS he DIDN ttof TRI ERR swheh ING ewi TOOTH ar ENG erilys ERE rg WEST os ART itt
+
+----------------------------------------------------------------------------------------------------------------
+TB  transposition variants, any key
+----------------------------------------------------------------------------------------------------------------
+real -11.293 (seeds -11.308, -11.293, -11.237, -11.198, -11.300)
+copies 100 (stopped early by the rule): mean -11.194, 95th percentile -10.980, best -10.800
+planted 20: 100% above every copy, 100% above the 95th percentile
+best decrypt [-11.198] 3x29 spiral, anticlockwise, corner 3 
+    EIAMRIPIDOFFTOOGODCOMPLEWTHEN
+    FYWMANATSANDSURANOTSCAREFRATE
+    DILLIDCASTOMOWCRTNOONEBLEITWO
+    words: e IAM RIP id OFF TOO GOD COMP lew THEN fy WMA NAT SAND SUR a NOT SCARE f RATED il LID CAST omowcrt NOON eblei TWO
+
+----------------------------------------------------------------------------------------------------------------
+CA  cribs, first list
+----------------------------------------------------------------------------------------------------------------
+real -11.477 (seeds -11.477, -11.477, -11.477, -11.477, -11.477)
+copies 100 (stopped early by the rule): mean -11.715, 95th percentile -11.358, best -11.130
+planted 20: 75% above every copy, 80% above the 95th percentile
+best decrypt [-11.477] each line reversed; crib GRIFFITH
+    GRUICITELLNEEMETHERYFAWNBADLY
+    GRIFFITHGONEREWHUNDEEDASFAINH
+    EWAITANGULAUGHONEDGUPOUDGONGD
+    words: gr UIC i TELL nee MET HER yfawn BADLY grif FIT h GONE rewhun DEE DAS f AIN he WAIT angu LAUGH ONE dgupoudgongd
+
+----------------------------------------------------------------------------------------------------------------
+CB  cribs, religious words and places
+----------------------------------------------------------------------------------------------------------------
+real -11.102 (seeds -11.102, -11.102, -11.113, -11.102, -11.102)
+copies 100 (stopped early by the rule): mean -11.357, 95th percentile -11.036, best -10.914
+planted 20: 80% above every copy, 85% above the 95th percentile
+best decrypt [-11.102] each line reversed; crib POWELL
+    AMNOPOWELLSEEFEWHEMYRITSBIDLY
+    AMORROWHAUSEMETHNSDEEDICRITSH
+    ETIONISANLINAHUSEDANGUNDAUSAD
+    words: amno POWELL SEE FEW hemyr ITS BID lya MORROW ha USE MET hns DEE dicrit SHE TION i SAN linah USED ang UND au SAD
+
+Run log (last 15):
+  2026-12-24T19:46:05-07:00 CB copies 44/2500  (10.49s)  as good 5, p = 0.1333
+  2026-12-24T19:46:14-07:00 CB copies 48/2500  (9.41s)  as good 5, p = 0.1224
+  2026-12-24T19:46:23-07:00 CB copies 52/2500  (8.60s)  as good 5, p = 0.1132
+  2026-12-24T19:46:32-07:00 CB copies 56/2500  (8.52s)  as good 5, p = 0.1053
+  2026-12-24T19:46:40-07:00 CB copies 60/2500  (8.65s)  as good 5, p = 0.0984
+  2026-12-24T19:46:49-07:00 CB copies 64/2500  (8.23s)  as good 5, p = 0.0923
+  2026-12-24T19:46:56-07:00 CB copies 68/2500  (6.89s)  as good 5, p = 0.0870
+  2026-12-24T19:47:03-07:00 CB copies 72/2500  (7.73s)  as good 5, p = 0.0822
+  2026-12-24T19:47:11-07:00 CB copies 76/2500  (7.67s)  as good 7, p = 0.1039
+  2026-12-24T19:47:20-07:00 CB copies 80/2500  (8.70s)  as good 7, p = 0.0988
+  2026-12-24T19:47:29-07:00 CB copies 84/2500  (8.99s)  as good 8, p = 0.1059
+  2026-12-24T19:47:39-07:00 CB copies 88/2500  (9.53s)  as good 8, p = 0.1011
+  2026-12-24T19:47:50-07:00 CB copies 92/2500  (10.79s)  as good 9, p = 0.1075
+  2026-12-24T19:48:00-07:00 CB copies 96/2500  (10.72s)  as good 11, p = 0.1237
+  2026-12-24T19:48:10-07:00 CB copies 100/2500  (9.50s)  as good 11, p = 0.1188  FINISHED: No sign of a message of this kind
