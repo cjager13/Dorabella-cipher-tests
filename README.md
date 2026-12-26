@@ -4,6 +4,10 @@ Fair statistical tests of Edward Elgar's 1897 Dorabella cipher.
 
 **Result: no key tested turns the Dorabella into readable text.** About 30 tests in round 1, 58 pre-registered test families in round 2, 17 in the November 2026 audit, 30 in round 3 and 18 in December 2026: all but four of the key searches score no better than scrambled copies, and none of the four reads. A further 27 any-key families were rerun on the consensus reading of the symbols, and none passed. Known text put through the same tests is recovered almost every time. The four exceptions trace to local quirks of the symbols (a cluster of repeats in line 1, one symbol spaced like word gaps in line 3, and the half-turn habit below), not to a message. Each script already divides its 0.05 among its families, so about 40 script runs would be expected to give about two such passes by chance; four or more happens about 14% of the time, and two of the four are the same cluster in line 1.
 
+![Two paths drawn step by step. The Dorabella keeps turning back along one diagonal; an English sentence in the same key wanders across the page.](map_out/dorabella_vs_english.gif)
+
+*Each symbol as a move: the way it opens, one square per loop. The Dorabella goes back over 36% of its steps, an ordinary English sentence in Elgar's notebook key over 18%. See [The Dorabella as a map](#the-dorabella-as-a-map-26-december-2026).*
+
 **What "chance" means here.** It means the test found no message of the kind it looks for, not that there is no message. A clean English message with one symbol per letter is ruled out. A badly garbled one is not: see [Review, 22-23 December 2026](#review-22-23-december-2026).
 
 The cipher is not random: it has strong habits in which symbol follows which. But scrambled copies that keep those habits do as well as the real cipher in almost every test, in every language, writing style and key tried. Two habits are now established. First, neighbouring symbols are far more often the same shape turned half round than in any enciphered English (p = 0.001), which replicates Hauer et al. (2021). Round 3 tested every coding rule that could produce it (doubled letters, shape homophones, alternate symbols turned, melodic moves): none fits. That points towards the writer's hand, but a first look at another Elgar cipher (the 1886 Liszt fragment) shows almost no half-turns, so the source is still open.
@@ -71,6 +75,25 @@ Most p-values from round 2 on were recalculated from the saved `state.json` file
 - **The scoring text.** The round 2 runs started between 1 and 8 October 2026 (`Dorabella_three.py`, `Dorabella_date.py`, `Dorabella_styles.py`, `Dorabella_cribs.py` and the quotation tests) were scored with a different `english.txt` from the one in this repository. Each run was consistent wherever it could be checked, so its p-values stand, but its raw scores cannot be reproduced exactly from the files here. Runs from 9 October on can.
 
 **New scripts.** `Dorabella_nextthree.py` and `Dorabella_tolerant.py` were each written and frozen before touching the cipher. Both runs are finished; results follow.
+
+## The Dorabella as a map, 26 December 2026
+
+Read each symbol as a move. It goes the way the symbol opens, one square for each loop, and the page keeps count of how often each square is visited. The idea is Cooper W. Jager's; `Dorabella_map.py` draws it.
+
+![Heat maps of the Dorabella and of an English sentence on the same scale, above a chart of 5,000 English passages.](map_out/dorabella_vs_english_heatmap.png)
+
+| | Steps | Squares visited | Steps back over old ground | Hottest square |
+| --- | --- | --- | --- | --- |
+| The Dorabella | 170 | 92 | 62 (36%) | 8 visits |
+| "We walked by the river..." in the notebook key | 163 | 124 | 29 (18%) | 4 visits |
+| 5,000 English passages in the notebook key, average | 168 | 123 | 31 (19%) | 4.3 visits |
+
+- **Only 7 of the 5,000 English passages double back as much as the Dorabella.**
+- **This is the half-turn habit made visible, not a new finding.** A half-turn sends the path back the way it came. Copies that keep the Dorabella's neighbouring pairs cover about 101 squares, against 92 for the real cipher (p = 0.11), so there is no clear sign of a drawing beyond the pairs.
+- **It is not a decipherment.** No letter or object is visible in the path, whether the three lines are drawn apart or joined. A different key would give English a different map.
+- **Exploratory:** drawn after the habit was known, with no pass line.
+
+More pictures: [the three lines](map_out/dorabella_three_lines.png) and [all 87 symbols joined](map_out/dorabella_joined_map.png).
 
 ## The hand test (H5), 26 December 2026
 
@@ -411,6 +434,7 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | --- | --- |
 | `Dorabella_nextthree.py` | Half-turns as word breaks, keys built for half-turns, and a model of the hand: 8 families |
 | `Dorabella_cribcheck2.py` | The October crib check repeated with symbol 32 open, a longer no-crib search and compiled code (needs `Dorabella_cribcheck.py`, `Dorabella_tolerant2.py`, numba and the private letters) |
+| `Dorabella_map.py` | The Dorabella as a path with a heat map: pictures, animation and report in `map_out/` (needs matplotlib and Pillow) |
 | `Dorabella_handtest.py` | H5: scores symbols drawn by volunteers, invented and enciphered, for the half-turn habit. Rules frozen before any volunteer |
 | `Dorabella_tolerant.py` | EN, ES: fixed keys with any symbol allowed to be one step out. Also 27 round-2 any-key families rerun on the consensus reading or with symbol 32 reopened, stopping early once the verdict is settled |
 | `Dorabella_tolerant2.py` | The same run with the slow searches compiled, about 24 times faster (needs `Dorabella_tolerant.py` and the free package numba). Same results, same `tolerant_out/` folder |
@@ -507,6 +531,7 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 | `python Dorabella_nextthree.py` | 20.5 h |
 | `python Dorabella_tolerant.py --only EN ES` | under 2.5 h |
 | `python Dorabella_tolerant.py` | 26.3 h in all, the end of it with the faster `Dorabella_tolerant2.py` |
+| `python Dorabella_map.py` | under a minute |
 | `python Dorabella_cribcheck2.py` | 5.1 h |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
