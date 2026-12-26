@@ -1,0 +1,109 @@
+DORABELLA CRIB CHECK 2: the October crib result on the consensus reading
+started 2026-12-25T15:05:17-07:00   written 2026-12-25T23:04:10-07:00
+compute time 5h 04m 50.8s   sessions 2
+cribs: 229 with symbol 32 open, 238 with it fixed at 18
+
+Worth of a crib = score with a crib minus score without one (0 = free). Line p < 0.025 for D1 and DE.
+
+arm      worth   copies: mean     95th     best      n       p   October   power at line   verdict
+D1     -0.384         -0.449   -0.142    0.000   1000  0.3487     0.034       52% of 40   No sign that a crib belongs
+DE     -0.083         -0.440   -0.151    0.000   1000  0.0230     0.002       50% of 40   PAST THE LINE: does it read?
+O1     -0.181         -0.390   -0.107    0.000   1000  0.1129         -       55% of 40   information only
+OE     -0.007         -0.376   -0.118    0.000   1000  0.0160         -       52% of 40   information only
+
+FOR INFORMATION: the two scores on their own, and the luck of the search
+arm     crib score       p     no-crib score       p     p from single searches, averaged over the 5 seeds
+D1       -11.102  0.0839         -10.718  0.0599     0.2815
+DE       -10.871  0.0160         -10.788  0.2907     0.0925
+O1       -10.866  0.0080         -10.684  0.0260     0.1740
+OE       -10.797  0.0070         -10.790  0.2248     0.0563
+
+----------------------------------------------------------------------------------------------------
+D1  crib worth, Dracula English, symbol 32 open
+----------------------------------------------------------------------------------------------------
+crib score by seed:    -11.102 POWELL, -11.102 POWELL, -11.102 POWELL, -11.113 WILLING, -11.102 POWELL
+no-crib score by seed: -10.684, -10.718, -10.718, -10.818, -10.923
+best with a crib [-11.102] each line reversed
+    AMNOPOWELLSEEFEWHEMYRITSBIDLY
+    AMORROWHAUSEMETHNSDEEDICRITSH
+    ETIONISANLINAHUSEDANGUNDAUSAD
+    words: amno POWELL SEE FEW hemyr ITS BID lya MORROW ha USE MET hns DEE dicrit SHE TION i SAN linah USED ang UND au SAD
+best with no crib [-10.684] fully reversed
+    OCTOSAYDOTAHUSELAYBUTLAUSALAR
+    INNITHAUSEREWHYSLEELOPNOWSHEW
+    ARYIFITEDDSEEMETHERKNOWSCOLDF
+    words: OCT o SAY DOT ah USE LAY BUT l AUS ALA r INN itha USER e WHY s LEE lop NOW SHE WAR yifi TED d SEEM et HER KNOWS COLD f
+best crib in the copies: THREE 437, BLESS 107, STELLA 46, STREET 46, WITHOUT 46, POWELL 43; WELLS 0
+no-crib search stuck below the crib score: 0 of 1000 copies, 0 of 5 cipher searches
+planted: right crib found in 23 of 40
+
+----------------------------------------------------------------------------------------------------
+DE  crib worth, Elgar's voice, symbol 32 open
+----------------------------------------------------------------------------------------------------
+crib score by seed:    -10.871 THREE, -10.929 THREE, -10.935 THREE, -10.871 THREE, -10.871 THREE
+no-crib score by seed: -10.788, -10.667, -10.627, -10.790, -10.788
+best with a crib [-10.871] fully reversed
+    OITOHATMONADYHERATBYTRAYHARAS
+    ILLINDAYHESEWDTHREEROGLOWHWEW
+    ASTICITEMMHEEUENDESCLOWHFORMC
+    words: oito HAT MON adyhe RAT by TRAY harasil LINDA yhesewd THREE ro GLOW hwe WAS tic ITEM mhe EUEN DES c LOW h FORM c
+best with no crib [-10.627] fully reversed
+    OCTOSAYDOTAHUSELAYBUTLAUSALAR
+    INNITHAUSEREWHYSLEELOGNOWSHEW
+    ARYIFITEDDSEEMETHERKNOWSCOLDF
+    words: OCT o SAY DOT ah USE LAY BUT l AUS ALA r INN itha USER e WHY s LEE LOG NOW SHE WAR yifi TED d SEEM et HER KNOWS COLD f
+best crib in the copies: THREE 462, BLESS 95, STELLA 47, STREET 40, WITHOUT 38, WILLING 34; WELLS 0
+no-crib search stuck below the crib score: 0 of 1000 copies, 0 of 5 cipher searches
+planted: right crib found in 23 of 40
+
+----------------------------------------------------------------------------------------------------
+O1  as D1 with symbol 32 fixed at 18 (information)
+----------------------------------------------------------------------------------------------------
+crib score by seed:    -10.975 WELLS, -10.974 WELLS, -10.866 WELLS, -10.866 WELLS, -10.866 WELLS
+no-crib score by seed: -10.684, -10.684, -10.684, -10.684, -10.684
+best with a crib [-10.866] each line reversed
+    AMNOBOWELLSEEFEWHEMBRITSPIDLY
+    AMORROWHAUSEMETHNSDEEDICRITSH
+    ETIONISANLINAHUSEDANGUNDAUSAD
+    words: amnobo WELLS ee FEW hembr ITS pidlya MORROW ha USE MET hns DEE dicrit SHE TION i SAN linah USED ang UND au SAD
+best with no crib [-10.684] fully reversed
+    OCTOSAYDOTAHUSELAYBUTLAUSALAR
+    INNITHAUSEREWHYSLEELOPNOWSHEW
+    ARYIFITEDDSEEMETHERKNOWSCOLDF
+    words: OCT o SAY DOT ah USE LAY BUT l AUS ALA r INN itha USER e WHY s LEE lop NOW SHE WAR yifi TED d SEEM et HER KNOWS COLD f
+best crib in the copies: THREE 242, HILLS 138, UILLA 133, UPPER 102, WELLS 89, QUEEN 53; WELLS 89
+no-crib search stuck below the crib score: 2 of 1000 copies, 0 of 5 cipher searches
+planted: right crib found in 21 of 40
+
+----------------------------------------------------------------------------------------------------
+OE  as DE with symbol 32 fixed at 18 (information)
+----------------------------------------------------------------------------------------------------
+crib score by seed:    -10.797 WELLS, -10.797 WELLS, -10.937 WELLS, -10.797 WELLS, -10.797 WELLS
+no-crib score by seed: -10.627, -10.844, -10.790, -10.667, -10.856
+best with a crib [-10.797] each line reversed
+    TRAUCDWELLSEEMEWHERYGODSPONLY
+    TRUGGUWHTISEREDHASNEENOFGODSH
+    EDOUWOSTALOWTHISENTABIANTISTN
+    words: traucd WELLS eemew HER y GODS p ONLY t RUG guwhtise RED HASN eenof GOD SHED ouwosta LOW THIS en TAB i ANTI stn
+best with no crib [-10.627] fully reversed
+    OCTOSAYDOTAHUSELAYBUTLAUSALAR
+    INNITHAUSEREWHYSLEELOGNOWSHEW
+    ARYIFITEDDSEEMETHERKNOWSCOLDF
+    words: OCT o SAY DOT ah USE LAY BUT l AUS ALA r INN itha USER e WHY s LEE LOG NOW SHE WAR yifi TED d SEEM et HER KNOWS COLD f
+best crib in the copies: THREE 228, UILLA 197, HILLS 134, UPPER 83, WELLS 64, QUEEN 51; WELLS 64
+no-crib search stuck below the crib score: 6 of 1000 copies, 2 of 5 cipher searches
+planted: right crib found in 23 of 40
+
+Run log (last 12):
+  2026-12-25T20:03:59-07:00 OE copies 912/1000  (1m 08.7s)  p so far 0.0164
+  2026-12-25T20:05:08-07:00 OE copies 928/1000  (1m 09.5s)  p so far 0.0161
+  2026-12-25T20:06:20-07:00 OE copies 944/1000  (1m 11.4s)  p so far 0.0169
+  2026-12-25T20:07:30-07:00 OE copies 960/1000  (1m 10.3s)  p so far 0.0166
+  2026-12-25T20:08:37-07:00 OE copies 976/1000  (1m 07.2s)  p so far 0.0164
+  2026-12-25T20:09:47-07:00 OE copies 992/1000  (1m 09.7s)  p so far 0.0161
+  2026-12-25T20:10:19-07:00 OE copies 1000/1000  (31.59s)  p so far 0.0160
+  2026-12-25T20:10:19-07:00 all finished
+  2026-12-25T20:10:19-07:00 END session, 5h 05m 01.8s
+  2026-12-25T23:04:10-07:00 START session 2, workers 8
+  2026-12-25T23:04:10-07:00 all finished
+  2026-12-25T23:04:10-07:00 END session, 0.01s
