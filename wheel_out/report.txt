@@ -1,0 +1,42 @@
+DORABELLA WHEEL REPORT: same-loop half-turns as signals to turn the wheel
+started 2026-12-26T12:56:25-07:00   written 2026-12-26T13:40:46-07:00   sessions 1   computing 44m 16.7s
+Line: p < 0.0125 (4 families). p is against pair-preserving copies with 13 signals each.
+
+family  cipher    copies    line      p        copies done  power (0 misread, 2 misread)  verdict
+WB      -10.841   -10.802   -10.282  0.5604    1000         74% (92%, 55%)              no sign
+WS      -11.120   -11.348   -10.849  0.1389    1000         89% (100%, 78%)              no sign
+WL      -11.494   -11.546   -11.059  0.3856    1000         98% (100%, 95%)              no sign
+WN        2.066     0.678     3.270  0.0889    1000        100% (100%, 100%)              no sign
+
+WB  any key, both symbols of a pair are signal (61 letters)
+WS  any key, the second symbol of a pair is signal (74 letters)
+WL  any key, all symbols are letters (87 letters)
+WN  Elgar's notebook key, all three ways of counting
+
+BEST READINGS OF THE CIPHER (a pass must read as English)
+WB  -10.803  UCTANIHADPRESISSLOOSAYMYRHEHIMADFAILSHEREEWESAUGHTSOSTRELUAYU
+      one step per signal, step = letter, towards/away, up-down as away, reversed
+WS  -11.120  QZEHWITHRKMASSISSUFFSHOCOMETATICHRPHEDIUSTAMAIDSOREEDIDENYOUDELATINLYREMBE
+      one step per signal, step = letter, towards/away, up-down no turn, reversed
+WL  -11.438  BYSOFTNOCKMIRORTRRUGGROADAMSENINTDOCLOSEESTURNIMITHEROACCASESETHESWHAUESEPAINTWIPHCSMXS
+      one step per signal, step = letter, towards/away, up-down no turn, reversed, turning inside the pair
+WN counted as WB  -15.577  OCRPNUGPXLSEDUDDTBBDPIKISGEGUKPXYPUTDGESEEQEDPOFGRDBDRSETOPIO
+      one step per signal, step = letter, towards/away, up-down as away, reversed, start 12
+WN counted as WS  -15.610  DRGECKWEMAHTSUMUULSSUGABAKITRTHXCKLCEPHGQTRFRHUSAMIESHUGFXYIUGHSUIEFRGBCWB
+      one step per loop, step = letter, towards/away, up-down as away, start 2
+WN counted as WL  -15.764  HWLIGOAIQEMYXKUMUULSSUGABAKIWAYAODIQRILYBOONXAYMYOBCANDQTGMZOCREFRQHITFREYLKMAWIDPEZATZ
+      one step per signal, step = 45 degrees, towards/away, up-down as towards, reversed, start 6
+
+LOG (last 12 lines)
+  2026-12-26T13:39:16-07:00 WL copies 896/1000  (30.71s)  p so far 0.3902
+  2026-12-26T13:39:47-07:00 WL copies 928/1000  (31.32s)  p so far 0.3875
+  2026-12-26T13:40:13-07:00 WL copies 960/1000  (26.10s)  p so far 0.3892
+  2026-12-26T13:40:35-07:00 WL copies 992/1000  (22.04s)  p so far 0.3857
+  2026-12-26T13:40:42-07:00 WL copies 1000/1000  (6.54s)  p so far 0.3856
+  2026-12-26T13:40:42-07:00 WN copies 200/1000  (0.48s)  p so far 0.0697
+  2026-12-26T13:40:43-07:00 WN copies 400/1000  (0.70s)  p so far 0.0873
+  2026-12-26T13:40:44-07:00 WN copies 600/1000  (0.97s)  p so far 0.0815
+  2026-12-26T13:40:45-07:00 WN copies 800/1000  (0.80s)  p so far 0.0911
+  2026-12-26T13:40:46-07:00 WN copies 1000/1000  (0.66s)  p so far 0.0889
+  2026-12-26T13:40:46-07:00 all finished
+  2026-12-26T13:40:46-07:00 END session, 44m 21.0s
