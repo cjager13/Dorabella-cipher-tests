@@ -20,7 +20,7 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 
 **23 December 2026.** Ten more families, none past its line. An English message in Elgar's notebook key, or in any of the 4,096 keys that walk the alphabet round the eight directions, is ruled out even if about a third of the symbols are one step out. An independent audit of this and other projects agrees with the main results; see [Results, 23 December 2026](#results-23-december-2026).
 
-**25 December 2026.** All 27 consensus reruns are finished and none passes. The crib result that had crossed its line in October (WELLS, p = 0.009) is now at chance (p = 0.12); see [Results, 25 December 2026](#results-25-december-2026-the-consensus-reruns).
+**25 December 2026.** All 27 consensus reruns are finished and none passes. The crib result that crossed its line in October (WELLS) is still there on the new reading, still does not read, and has a known cause in line 1; see [The crib check repeated](#the-crib-check-repeated-25-december-2026).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -105,12 +105,27 @@ Most p-values from round 2 on were recalculated from the saved `state.json` file
 | CB: Cribs, religious words and places | 0.009 | 0.12 | 85% | Chance |
 
 - **PC, p = 0.0068, is the lowest and is a miss.** Among 27 tests, one p-value this low turns up by chance about 17% of the time. The decrypt does not read ("FORT UND YOU ... LIE NO KEN PUTS ..."). An exploratory check afterwards found that the score needed some luck: the search reaches it in 16 of 40 tries, and about a quarter of the copies match a typical try.
-- **The crib WELLS has gone.** CB passed its line in October (p = 0.009) and is now at 0.12, with a different best crib (POWELL). The rerun differs in two ways: symbol 32 may be read as 11, and it is scored with the `english.txt` in this repository. The follow-up crib check has not been rerun.
+- **CB did not try the crib WELLS.** *Corrected 26 December: this note first said that WELLS had gone.* Opening symbol 32 gives the copies more freedom, and nine cribs, WELLS among them, then fit too often to be allowed by the October rule (229 cribs instead of 238). So CB's 0.12 says nothing about WELLS; see [below](#the-crib-check-repeated-25-december-2026).
 - **Birthdays (NA), p = 0.048 before, is now 0.23.**
 - Only one of the 27 is below 0.05, about what chance gives.
 - The homophone families (H2, H3, HF) are best read as untestable at this length.
 
 The last families were finished with `Dorabella_tolerant2.py`, a compiled version that draws the same random numbers and gives the same scores; it repeated the first 56 PC copies exactly before taking over.
+
+### The crib check repeated, 25 December 2026
+
+`Dorabella_cribcheck2.py` asks again what a crib is worth: the score with a crib minus the score without one, on 1,000 pair-preserving copies. The line is 0.025 for D1 and DE. O1 and OE are for information.
+
+| Test | Model | Symbol 32 | p | October | Power at the line | Best crib | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D1 | Dracula | 18 or 11 | 0.35 | 0.034 | 52% | POWELL | No sign |
+| DE | Elgar's letters | 18 or 11 | 0.023 | 0.002 | 50% | THREE | Past its line, does not read: an oddity, not a solution |
+| O1 | Dracula | 18 | 0.11 | | 55% | WELLS | Information |
+| OE | Elgar's letters | 18 | 0.016 | | 52% | WELLS | Information |
+
+- **DE is a narrow pass that rests on search luck.** The best decrypt ("...HAT MON ... RAT BY TRAY ... THREE ...") does not read, so by the rule written beforehand it is a statistical oddity. Three of the five no-crib searches of the cipher stuck near -10.79 while two reached -10.67 and -10.63. Averaged over single searches p is 0.09. The best crib, THREE, is also the best crib in 462 of the 1,000 copies.
+- **WELLS could not be tried in D1 or DE**, for the reason given above. That was a gap in the design, noticed only from the result.
+- **WELLS with symbol 32 read as 11** (exploratory, 26 December, Dracula English, all 238 October cribs, 153 copies): WELLS is again the best crib in all five searches. Its score beats all but 1 of the 153 copies (p = 0.013), so the October score does not depend on symbol 32. The worth of the crib is ordinary (p = 0.18), and the decrypt does not read ("AMNOBO WELLS EE FEW HEMB..."). The cause found in October still stands: symbols 15-23 of line 1 have a rare pattern that falls into English as WELLSEEME.
 
 ## Results, 23 December 2026
 
@@ -376,6 +391,7 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | Script | Purpose |
 | --- | --- |
 | `Dorabella_nextthree.py` | Half-turns as word breaks, keys built for half-turns, and a model of the hand: 8 families |
+| `Dorabella_cribcheck2.py` | The October crib check repeated with symbol 32 open, a longer no-crib search and compiled code (needs `Dorabella_cribcheck.py`, `Dorabella_tolerant2.py`, numba and the private letters) |
 | `Dorabella_handtest.py` | H5: scores symbols drawn by volunteers, invented and enciphered, for the half-turn habit. Rules frozen before any volunteer |
 | `Dorabella_tolerant.py` | EN, ES: fixed keys with any symbol allowed to be one step out. Also 27 round-2 any-key families rerun on the consensus reading or with symbol 32 reopened, stopping early once the verdict is settled |
 | `Dorabella_tolerant2.py` | The same run with the slow searches compiled, about 24 times faster (needs `Dorabella_tolerant.py` and the free package numba). Same results, same `tolerant_out/` folder |
@@ -472,6 +488,7 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 | `python Dorabella_nextthree.py` | 20.5 h |
 | `python Dorabella_tolerant.py --only EN ES` | under 2.5 h |
 | `python Dorabella_tolerant.py` | 26.3 h in all, the end of it with the faster `Dorabella_tolerant2.py` |
+| `python Dorabella_cribcheck2.py` | 5.1 h |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
 | `python Dorabella_numbers.py` | 1.6 h |
