@@ -1,0 +1,41 @@
+DORABELLA HAND TEST (H5) REPORT
+started 2026-12-26T01:03:27-07:00   written 2026-12-26T01:03:27-07:00
+5 volunteers; two tests, line p < 0.025
+
+F  Not past the line: free writing shows no clear half-turn habit.
+M  Turning rate is under 0.10: careful copying does not produce the habit at the Dorabella's strength (0.17).
+
+PART 1, FREE WRITING (symbols with no message)
+  half-turns are 12.5% of pairs that differ; 14.3% expected from shuffles; p = 0.8594
+  the Dorabella has 32.9%
+  volunteer   pairs  half-turns   share  same-loop  one axis  posture crossings
+  v01            86          10     12%          4        20                 36
+  v02            84           6      8%          4        17                 32
+  v03            86          13     15%          3        19                 35
+  v04            68           9     15%          6        18                 25
+  v05            86          11     13%          3        23                 26
+  Dorabella      86          27     33%         13        41                 18
+
+PART 2, THE MESSAGE
+  wrong directions that could be tested: 8; turned to face the last symbol: 1 (1.1 expected from random slips); p = 0.7086
+  turning rate 0.003 of 359 chances (95% interval 0.000 to 0.016); the Dorabella needs about 0.17
+  volunteer    read  wrong  direction  loops  turned  kept loops  copied loops  left out  added  half-turns  crossings
+  v01            87      0          0      0       0           0             0         0      0          14         34
+  v02            87      5          4      2       0           0             0         0      0          14         34
+  v03            86      1          0      1       0           0             0         0      0          13         33
+  v04            87      3          3      0       1           1             0         0      0          15         32
+  v05            87      1          1      0       0           0             0         0      0          14         34
+  as meant       87      0          0      0       0           0             0         0      0          14         34
+  kept loops = habit D; copied loops = habit S
+
+SECOND READINGS
+  v01 FREE: 80 of 87 symbols agree
+  v01 MESSAGE: 83 of 87 symbols agree
+  v02 FREE: 75 of 87 symbols agree
+  v02 MESSAGE: 79 of 87 symbols agree
+  v03 FREE: 69 of 87 symbols agree
+  v03 MESSAGE: 83 of 87 symbols agree
+  v04 FREE: 80 of 87 symbols agree
+  v04 MESSAGE: 79 of 87 symbols agree
+  v05 FREE: 74 of 87 symbols agree
+  v05 MESSAGE: 83 of 87 symbols agree

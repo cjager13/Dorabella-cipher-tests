@@ -46,6 +46,10 @@ p < 0.05 / 2 = 0.025.
   form with 87 boxes for each part, because a first trial on blank paper lost count. The message, the
   tests and the line are the same. That trial is a pilot and is not scored or pooled. Drawing in boxes
   may weaken a habit that depends on flowing handwriting, so a miss here says less than a pass.
+  Change of 26 December 2026, after five volunteers were scored (F p = 0.86, M p = 0.71): volunteer 1
+  placed the free symbols one kind at a time, not in order, so F needs a fifth person. The next new
+  volunteer fills in a corrected page 1 that asks for the boxes in order. F is then rescored once, with
+  volunteer 1's free page left out and the new one in, whatever it shows. M is finished.
   Pooled results treat these volunteers as given: one person with a strong habit can carry a test, so
   each person is listed.
 """
