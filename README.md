@@ -22,6 +22,8 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 
 **25 December 2026.** All 27 consensus reruns are finished and none passes. The crib result that crossed its line in October (WELLS) is still there on the new reading, still does not read, and has a known cause in line 1; see [The crib check repeated](#the-crib-check-repeated-25-december-2026).
 
+**26 December 2026.** Five volunteers drew the symbols by hand, with and without a message. None shows the Dorabella's half-turn habit or its posture blocks; see [The hand test](#the-hand-test-h5-26-december-2026).
+
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
 ## Why these tests are different
@@ -69,6 +71,23 @@ Most p-values from round 2 on were recalculated from the saved `state.json` file
 - **The scoring text.** The round 2 runs started between 1 and 8 October 2026 (`Dorabella_three.py`, `Dorabella_date.py`, `Dorabella_styles.py`, `Dorabella_cribs.py` and the quotation tests) were scored with a different `english.txt` from the one in this repository. Each run was consistent wherever it could be checked, so its p-values stand, but its raw scores cannot be reproduced exactly from the files here. Runs from 9 October on can.
 
 **New scripts.** `Dorabella_nextthree.py` and `Dorabella_tolerant.py` were each written and frozen before touching the cipher. Both runs are finished; results follow.
+
+## The hand test (H5), 26 December 2026
+
+Do people turn these symbols round without meaning to? Five volunteers aged 25 to 81, none of whom knew of the Dorabella or the half-turns, each filled in 87 boxes with invented symbols and then enciphered an 87-letter sentence (`Dorabella_handtest.py`; codes in `handtest_in/`, report in `handtest_out/`). The rules were frozen before anyone drew. The line is 0.025 for each test.
+
+| Test | Volunteers | Expected | The Dorabella | p | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| F: half-turns in free writing, share of pairs that differ | 12.5% (49 of 392) | 14.3% from their own shuffles | 32.9% | 0.86 | No habit |
+| M: slips that turn a symbol to face the last one, when copying a message | 1 of 8 wrong directions; rate 0.3% (95% interval 0 to 1.6%) | 1.1 of 8 | needs about 17% | 0.71 | Does not produce the habit |
+
+- **Nobody comes close.** The five shares of half-turns run from 8% to 15%.
+- **Copying was very accurate:** 10 wrong symbols in 434 (2.3%), and one volunteer made none.
+- **No posture blocks either** (for information). The fewest crossings between two groups of four directions are 25 to 38 for the volunteers, about what their own shuffled symbols give, against 18 for the Dorabella.
+- **What it means.** The model with a habit of the hand (ND, AD) needs about one symbol in five or six turned round by accident. Careful copying does not do that, and people inventing symbols do not do it either. That leaves a habit of Elgar's own, a design he liked, or a rule in the cipher.
+- **People went their own way in the free part.** Volunteer 1 took one symbol at a time and placed a few of each around the grid, so neighbouring boxes were not drawn one after another and that person's free page cannot show a habit of the hand. Without it, test F rests on four people (39 of 310 pairs, 12.6%, p = 0.84), one short of the minimum set for a verdict. Test M is not affected. One left blanks on purpose, and one drew at loose angles. Leaving out any one volunteer gives 11.8% to 13.7% (p from 0.62 to 0.93), and using the exact angles instead of eight directions gives the same answer (p = 0.69). These checks were made afterwards.
+- **Limits.** Five people, drawing in printed boxes with a chart in front of them. Elgar wrote freely and may have known his symbols by heart. A habit that needs flowing writing could be missed.
+- **How it was read.** All boxes were cut out, shuffled across people and pages, and read by Claude without the position, person or letter. A computer fit of ideal shapes is the second reading (`v01b.txt` to `v05b.txt`); it agrees on 79% to 95% of each page and gives the same result for free writing (p = 0.73). Eleven boxes were left empty. An earlier trial on blank paper by a sixth person was set aside before scoring.
 
 ## Results, 25 December 2026: the consensus reruns
 
@@ -516,7 +535,7 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 ## Open threads
 
 - **The hand has two habits.** A model that turns symbols to face the last one gives the half-turns but not the posture blocks. Next is a model with both, and an any-key search that allows for both.
-- **H5, volunteers.** People invent 87 symbols and encipher a set sentence; `Dorabella_handtest.py` scores them. This shows whether the habits arise with no cipher rule. **H6**, Elgar's other ciphertexts, would show whether they are his.
+- **H5 is done:** five volunteers show neither habit. A repeat with free writing on blank paper would test whether the boxes hid it. **H6**, Elgar's other ciphertexts, would show whether they are his.
 - **Half-turns as decoy symbols** still needs a script.
 - **An unknown key with a wandering hand** (AD, AS) is only weakly tested: power 52% and 65%.
 - **Symbol 38 in line 3**, spaced like word gaps, but absent inside lines 1 and 2. Line 3 alone is too short to test (power 15-32%).
