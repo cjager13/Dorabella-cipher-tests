@@ -26,7 +26,7 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 
 **25 December 2026.** All 27 consensus reruns are finished and none passes. The crib result that crossed its line in October (WELLS) is still there on the new reading, still does not read, and has a known cause in line 1; see [The crib check repeated](#the-crib-check-repeated-25-december-2026).
 
-**26 December 2026.** Five volunteers drew the symbols by hand, with and without a message. None shows the Dorabella's half-turn habit or its posture blocks; see [The hand test](#the-hand-test-h5-26-december-2026).
+**26 December 2026.** Five volunteers drew the symbols by hand, with and without a message. None shows the Dorabella's half-turn habit or its posture blocks; see [The hand test](#the-hand-test-h5-26-december-2026). Later the same day, the same-loop half-turns were tried as signals to turn a cipher wheel: four families, all at chance; see [The wheel](#the-wheel-26-december-2026).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -111,6 +111,22 @@ Do people turn these symbols round without meaning to? Five volunteers aged 25 t
 - **People went their own way in the free part.** Volunteer 1 took one symbol at a time and placed a few of each around the grid, so neighbouring boxes were not drawn one after another and that person's free page cannot show a habit of the hand. Without it, test F rests on four people (39 of 310 pairs, 12.6%, p = 0.84), one short of the minimum set for a verdict. Test M is not affected. One left blanks on purpose, and one drew at loose angles. Leaving out any one volunteer gives 11.8% to 13.7% (p from 0.62 to 0.93), and using the exact angles instead of eight directions gives the same answer (p = 0.69). These checks were made afterwards.
 - **Limits.** Five people, drawing in printed boxes with a chart in front of them. Elgar wrote freely and may have known his symbols by heart. A habit that needs flowing writing could be missed.
 - **How it was read.** All boxes were cut out, shuffled across people and pages, and read by Claude without the position, person or letter. A computer fit of ideal shapes is the second reading (`v01b.txt` to `v05b.txt`); it agrees on 79% to 95% of each page and gives the same result for free writing (p = 0.73). Eleven boxes were left empty. An earlier trial on blank paper by a sixth person was set aside before scoring.
+
+## The wheel, 26 December 2026
+
+Thirteen of the 27 half-turns join two symbols with the same number of loops. Is each one a tumbler of a lock, a signal to turn the wheel that matches letters to symbols? The idea is Cooper W. Jager's; the test is `Dorabella_wheel.py`, with its rules public before the run and its report in `wheel_out/`. The 24 symbols stand round a ring in the order of Elgar's notebook. A signal moves the ring by one, two or three steps to match its loops, or by one step every time. A step is one letter or 45 degrees. The ring turns the same way each time, or one way for pairs that open towards each other and the other way for pairs that open apart. The line is p < 0.0125 against 1,000 pair-preserving copies that have 13 signals each.
+
+| Test | Letters | p | Power (0 misread, 2 misread) | Verdict |
+| --- | --- | --- | --- | --- |
+| WB: any key, both symbols of a pair are signal | 61 | 0.56 | 92%, 55% | No sign |
+| WS: any key, only the second symbol is signal | 74 | 0.14 | 100%, 78% | No sign |
+| WL: any key, every symbol is also a letter | 87 | 0.39 | 100%, 95% | No sign |
+| WN: Elgar's notebook key, all three ways of counting | 61, 74 or 87 | 0.089 | 100%, 100% | No sign |
+
+- **None reads as English.**
+- **What this speaks against:** an English message read forwards, on a wheel in notebook order, turned by the same-loop half-turns in any of these ways. Correctly read, it would have been found 92% of the time or more. WB is the weakest case: with two misread symbols it would be found only about half the time.
+- **What it leaves open:** signals from all 27 half-turns, an A to Z ring sliding against jumbled symbols, and other reading orders.
+- **Known before the run:** a wheel of this kind accounts for the 13 same-loop half-turns and not for the other 14. Planted WB and WS messages show about 7 of those, and 14 or more in about 1 in 100.
 
 ## Results, 25 December 2026: the consensus reruns
 
@@ -436,6 +452,7 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | `Dorabella_cribcheck2.py` | The October crib check repeated with symbol 32 open, a longer no-crib search and compiled code (needs `Dorabella_cribcheck.py`, `Dorabella_tolerant2.py`, numba and the private letters) |
 | `Dorabella_map.py` | The Dorabella as a path with a heat map: pictures, animation and report in `map_out/` (needs matplotlib and Pillow) |
 | `Dorabella_handtest.py` | H5: scores symbols drawn by volunteers, invented and enciphered, for the half-turn habit. Rules frozen before any volunteer |
+| `Dorabella_wheel.py` | Same-loop half-turns as signals to turn a cipher wheel: 4 families, report in `wheel_out/` (needs numba) |
 | `Dorabella_tolerant.py` | EN, ES: fixed keys with any symbol allowed to be one step out. Also 27 round-2 any-key families rerun on the consensus reading or with symbol 32 reopened, stopping early once the verdict is settled |
 | `Dorabella_tolerant2.py` | The same run with the slow searches compiled, about 24 times faster (needs `Dorabella_tolerant.py` and the free package numba). Same results, same `tolerant_out/` folder |
 
@@ -532,6 +549,7 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 | `python Dorabella_tolerant.py --only EN ES` | under 2.5 h |
 | `python Dorabella_tolerant.py` | 26.3 h in all, the end of it with the faster `Dorabella_tolerant2.py` |
 | `python Dorabella_map.py` | under a minute |
+| `python Dorabella_wheel.py` | 44 minutes |
 | `python Dorabella_cribcheck2.py` | 5.1 h |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
@@ -561,7 +579,8 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 
 - **The hand has two habits.** A model that turns symbols to face the last one gives the half-turns but not the posture blocks. Next is a model with both, and an any-key search that allows for both.
 - **H5 is done:** five volunteers show neither habit. A repeat with free writing on blank paper would test whether the boxes hid it. **H6**, Elgar's other ciphertexts, would show whether they are his.
-- **Half-turns as decoy symbols** still needs a script.
+- **Half-turns as decoy symbols** still needs a script for all 27. The 13 same-loop pairs are covered by the wheel test only where they also turn the wheel.
+- **A wheel moved by all 27 half-turns**, and an A to Z ring sliding against jumbled symbols, are the next versions of the wheel test.
 - **An unknown key with a wandering hand** (AD, AS) is only weakly tested: power 52% and 65%.
 - **Symbol 38 in line 3**, spaced like word gaps, but absent inside lines 1 and 2. Line 3 alone is too short to test (power 15-32%).
 - **Homophones, three alternating alphabets and any-key loop triples** cannot be tested by statistical search at this length (power at the 95th percentile 62-78%, 10% and 48%; less at their own lines).
