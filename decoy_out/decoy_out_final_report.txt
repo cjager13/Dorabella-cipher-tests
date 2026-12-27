@@ -1,0 +1,47 @@
+DORABELLA DECOY REPORT: half-turned symbols taken out, and what the wheel added
+started 2026-12-26T17:16:34-07:00   written 2026-12-26T17:54:09-07:00   sessions 1   computing 37m 29.4s
+
+PART 1, DECOYS. Line: p < 0.0100 (5 families), against pair-preserving copies.
+family  cipher    copies    line      p        copies done  power (0 misread, 2 misread)  verdict
+A       -10.815   -10.881   -10.417  0.3398    2000         96% (98%, 94%)                    no sign
+B       -11.166   -11.083   -10.713  0.7046    2000        100% (100%, 100%)                  no sign
+C       -10.469   -10.613   -10.168  0.1849    2000         88% (100%, 76%)                   no sign
+F       -11.239   -10.909   -10.456  0.9690    2000         98% (100%, 96%)                   no sign
+N         0.596     0.943     3.241  0.6262    2000        100% (100%, 100%)                  no sign
+
+PART 2, WHAT THE WHEEL ADDED (wheel score minus A's score). Line: p < 0.0250 (2 questions).
+        cipher    copies    line      p        copies       verdict
+GD        0.507     0.199     0.721  0.1229    1000        ordinary: the wheel added nothing special
+GR        0.311     0.103     0.586  0.1918    1000        ordinary: the wheel added nothing special
+
+A   second symbol of each separate half-turn pair is a decoy (64 letters)
+B   as A, pairs with equal loops only (74 letters)
+C   every symbol that half-turns the one before it is a decoy (60 letters)
+F   first symbol of each separate half-turn pair is a decoy (64 letters)
+N   A, B, C and F with Elgar's notebook key
+GD  gain from turning the A to Z disk
+GR  gain from turning the notebook ring
+
+BEST READINGS OF THE CIPHER (a pass must read as English)
+A   -10.769  DNIGHIMARTFTTHLLTOYOUASTSOIMPINTHURSTTHEROMANHECKWETHREUIUEHICOI
+B   -11.166  XGHTWASTOPLEDEMEEAGGEURPRILSESARTOFTHEAIDSELEANDROLHNANHUCYINHADNITINATURT
+C   -10.469  KCAMEANDIGHHEWWHOFOLDTHTOANYACHELITHERIONDERSPUREIRLALREASOA
+F   -11.223  DLOWHOPEREBEENDDRSPSITHENSOUGOELNICHMEATRUSTTALRAILEACTIDITNORSO
+N as A  -16.065  CFDBIDLGRSKSSIQQSYZYHGUSUYDLMDFSIHRUSSITRYLGFITEWXTSIRTHDHTIDEYD  (start 1)
+N as B  -16.440  CQFDBIUDLZGSRSKSSIQQSEYZYHGUSUIYDLMDFSIHRUSGSITRYLGFTITFEWXHTFIRTHDHTIDEYD  (start 1)
+N as C  -16.120  NQOMTOWRCUDDTBBDIKISRFDFIOWXOQDTSCFDTECIWRTEPGHETCESOSETOPIO  (start 11)
+N as F  -16.558  QFDBUDZSESKSSIQQEYZYHTUSIYDLMDSFIHRUGSWTELYTTWFEWHFSWRTHQHTIDEYD  (start 1)
+
+LOG (last 12 lines)
+  2026-12-26T17:52:45-07:00 F copies 1680/2000  (31.72s)  p so far 0.9685
+  2026-12-26T17:53:07-07:00 F copies 1760/2000  (21.94s)  p so far 0.9693
+  2026-12-26T17:53:27-07:00 F copies 1840/2000  (20.47s)  p so far 0.9685
+  2026-12-26T17:53:46-07:00 F copies 1920/2000  (18.71s)  p so far 0.9688
+  2026-12-26T17:54:06-07:00 F copies 2000/2000  (20.03s)  p so far 0.9690
+  2026-12-26T17:54:06-07:00 N copies 400/2000  (0.28s)  p so far 0.6758
+  2026-12-26T17:54:07-07:00 N copies 800/2000  (0.34s)  p so far 0.6280
+  2026-12-26T17:54:07-07:00 N copies 1200/2000  (0.40s)  p so far 0.6311
+  2026-12-26T17:54:08-07:00 N copies 1600/2000  (0.42s)  p so far 0.6309
+  2026-12-26T17:54:09-07:00 N copies 2000/2000  (0.42s)  p so far 0.6262
+  2026-12-26T17:54:09-07:00 all finished
+  2026-12-26T17:54:09-07:00 END session, 37m 35.2s
