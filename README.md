@@ -28,6 +28,8 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 
 **26 December 2026.** Five volunteers drew the symbols by hand, with and without a message. None shows the Dorabella's half-turn habit or its posture blocks; see [The hand test](#the-hand-test-h5-26-december-2026). Later the same day, the same-loop half-turns were tried as signals to turn a cipher wheel: four families, all at chance; see [The wheel](#the-wheel-26-december-2026).
 
+**27 December 2026.** All 27 half-turns were tried as signals for a cipher wheel (eight tests) and as decoys (five tests): no pass; see [The wheel, version 2](#the-wheel-version-2-all-the-half-turns). A search of every possible split of the alphabet shows that a simple key very probably did not make the posture blocks; see [Can a simple key make the posture blocks?](#can-a-simple-key-make-the-posture-blocks-27-december-2026)
+
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
 ## Why these tests are different
@@ -127,6 +129,53 @@ Thirteen of the 27 half-turns join two symbols with the same number of loops. Is
 - **What this speaks against:** an English message read forwards, on a wheel in notebook order, turned by the same-loop half-turns in any of these ways. Correctly read, it would have been found 92% of the time or more. WB is the weakest case: with two misread symbols it would be found only about half the time.
 - **What it leaves open:** signals from all 27 half-turns, an A to Z ring sliding against jumbled symbols, and other reading orders.
 - **Known before the run:** a wheel of this kind accounts for the 13 same-loop half-turns and not for the other 14. Planted WB and WS messages show about 7 of those, and 14 or more in about 1 in 100.
+
+### The wheel, version 2: all the half-turns
+
+`Dorabella_wheel2.py`, report in `wheel2_out/`. Every half-turn is a signal, whatever its loops. Two disks: a ring in notebook order (as above), and an A to Z ring sliding against jumbled symbols. Each also has a shift key, where the wheel jumps and then jumps back. The line is p < 0.00625.
+
+| Test | Letters | p | Power (0 misread, 2 misread) | Verdict |
+| --- | --- | --- | --- | --- |
+| RS: notebook ring, second symbol is signal | 64 | 0.087 | 92%, 28% | No sign |
+| RL: notebook ring, every symbol is a letter | 87 | 0.35 | 100%, 57% | No sign |
+| DS: A to Z ring, second symbol is signal | 64 | 0.049 | 72%, 10% | Inconclusive |
+| DL: A to Z ring, every symbol is a letter | 87 | 0.39 | 98%, 35% | No sign |
+| ES: A to Z ring, 13 same-loop pairs, second symbol is signal | 74 | 0.84 | 82%, 62% | No sign |
+| EL: A to Z ring, 13 same-loop pairs, every symbol is a letter | 87 | 0.74 | 95%, 78% | No sign |
+| TL: two unrelated alphabets, changed at every half-turn | 87 | 0.39 | 75%, 30% | No sign |
+| WN: Elgar's notebook key | 64 or 87 | 0.62 | 100%, 100% | No sign |
+
+None reads as English. RS and DS are the only versions that could produce about 27 half-turns.
+
+### Half-turned symbols as decoys
+
+`Dorabella_decoy.py`, report in `decoy_out/`. It takes the turned symbols out and reads the rest with one letter for each symbol and no wheel. It was written because DS came out low, so it is a follow-up. The line is p < 0.01.
+
+| Test | Letters | p | Power (0 misread, 2 misread) | Verdict |
+| --- | --- | --- | --- | --- |
+| A: second symbol of each separate pair is a decoy | 64 | 0.34 | 98%, 94% | No sign |
+| B: as A, the 13 same-loop pairs only | 74 | 0.70 | 100%, 100% | No sign |
+| C: every symbol that half-turns the one before | 60 | 0.18 | 100%, 76% | No sign |
+| F: first symbol of each separate pair is a decoy | 64 | 0.97 | 100%, 96% | No sign |
+| N: Elgar's notebook key, all four ways | 60 to 74 | 0.63 | 100%, 100% | No sign |
+
+**What did the wheel add?** On the same 1,000 copies, turning the A to Z ring improved the cipher's score no more than it improves a scrambled copy's (p = 0.12, line 0.025), and the same goes for the notebook ring (p = 0.19). On planted messages the first check found 93% (73% with two misread symbols), so the p of 0.049 for DS is very probably chance.
+
+## Can a simple key make the posture blocks? 27 December 2026
+
+The Dorabella changes between the two groups of directions 18 times in 86 steps, with 26 symbols in the smaller group. All 1,024 readings of the uncertain symbols give the same 18. Each group holds 12 symbols, so in a cipher with one letter for each symbol every key splits the alphabet into two halves of 12. `Dorabella_bestsplit.py` tries all 1,352,078 splits; its report is in `bestsplit_out/`. A passage of 87 letters matches if it changes half 18 times or fewer with 26 letters or more in the smaller half.
+
+| Language | Passages that match with the key made for that very passage | Best single key for the language |
+| --- | --- | --- |
+| English | 1.7% | 0.03% |
+| German | 3.5% | 0.01% |
+| French | 0.5% | 0.01% |
+| Italian | 0.9% | 0.02% |
+| Latin | 1.5% | 0.06% |
+
+- **Verdict by the rule set before the run:** very unlikely for English, German and Latin (1% to 5%); ruled out for French and Italian (under 1%).
+- **By luck:** with random keys, and allowing any of the 35 ways to divide eight directions into two fours, 3 of 200,000 English passages match. In Elgar's notebook key none of 200,000 does.
+- **What it means:** one letter for each symbol, on ordinary English, does not explain the blocks. This needs no guess about the key and does not depend on the uncertain symbols. It says nothing about changing alphabets, several symbols for a letter, decoys, or a habit of the hand laid on top.
 
 ## Results, 25 December 2026: the consensus reruns
 
@@ -453,6 +502,9 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | `Dorabella_map.py` | The Dorabella as a path with a heat map: pictures, animation and report in `map_out/` (needs matplotlib and Pillow) |
 | `Dorabella_handtest.py` | H5: scores symbols drawn by volunteers, invented and enciphered, for the half-turn habit. Rules frozen before any volunteer |
 | `Dorabella_wheel.py` | Same-loop half-turns as signals to turn a cipher wheel: 4 families, report in `wheel_out/` (needs numba) |
+| `Dorabella_wheel2.py` | All half-turns as signals: two disks, shift keys, notebook key; 8 families, report in `wheel2_out/` (needs `Dorabella_wheel.py`) |
+| `Dorabella_decoy.py` | Half-turned symbols as decoys, and what the wheel added; report in `decoy_out/` (reads `wheel2_out/state.json`) |
+| `Dorabella_bestsplit.py` | Can any split of the alphabet make the posture blocks? Tries all 1,352,078; report in `bestsplit_out/` |
 | `Dorabella_tolerant.py` | EN, ES: fixed keys with any symbol allowed to be one step out. Also 27 round-2 any-key families rerun on the consensus reading or with symbol 32 reopened, stopping early once the verdict is settled |
 | `Dorabella_tolerant2.py` | The same run with the slow searches compiled, about 24 times faster (needs `Dorabella_tolerant.py` and the free package numba). Same results, same `tolerant_out/` folder |
 
@@ -550,6 +602,9 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 | `python Dorabella_tolerant.py` | 26.3 h in all, the end of it with the faster `Dorabella_tolerant2.py` |
 | `python Dorabella_map.py` | under a minute |
 | `python Dorabella_wheel.py` | 44 minutes |
+| `python Dorabella_wheel2.py` | 2 h 23 min |
+| `python Dorabella_decoy.py` | 38 minutes, after `Dorabella_wheel2.py` |
+| `python Dorabella_bestsplit.py` | 9 minutes |
 | `python Dorabella_cribcheck2.py` | 5.1 h |
 | `python Dorabella_hillclimb.py --selftest --corpus english.txt` | 10 s |
 | `python Dorabella_verify.py` | 20 min |
@@ -579,8 +634,8 @@ Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed fr
 
 - **The hand has two habits.** A model that turns symbols to face the last one gives the half-turns but not the posture blocks. Next is a model with both, and an any-key search that allows for both.
 - **H5 is done:** five volunteers show neither habit. A repeat with free writing on blank paper would test whether the boxes hid it. **H6**, Elgar's other ciphertexts, would show whether they are his.
-- **Half-turns as decoy symbols** still needs a script for all 27. The 13 same-loop pairs are covered by the wheel test only where they also turn the wheel.
-- **A wheel moved by all 27 half-turns**, and an A to Z ring sliding against jumbled symbols, are the next versions of the wheel test.
+- **Base-3 readings.** Loop counts, turns and changes read in threes and as Morse, and the loops as rhythm alone.
+- **Something that explains the posture blocks.** A simple key does not.
 - **An unknown key with a wandering hand** (AD, AS) is only weakly tested: power 52% and 65%.
 - **Symbol 38 in line 3**, spaced like word gaps, but absent inside lines 1 and 2. Line 3 alone is too short to test (power 15-32%).
 - **Homophones, three alternating alphabets and any-key loop triples** cannot be tested by statistical search at this length (power at the 95th percentile 62-78%, 10% and 48%; less at their own lines).

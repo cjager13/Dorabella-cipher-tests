@@ -1,0 +1,42 @@
+DORABELLA BASE 3 REPORT: loop counts, turns and changes read in threes and as Morse
+started 2026-12-27T14:34:35-07:00   written 2026-12-27T14:36:57-07:00   sessions 1   computing 2m 19.2s
+Line: p < 0.0100 (5 families). Copies: 5,000 shuffles, 5,000 pair-preserving.
+
+family  cipher    shuffles  line      p        p over readings   power (0 misread, 2 misread)  verdict
+T1       -3.738    -3.635    -3.137  0.6987   0.699 to 0.699     92% (100%, 85%)                 no sign
+T3M     -96.606  -102.593   -78.807  0.5205   0.053 to 0.975     84% (96%, 72%)                  no sign
+T3G      -3.596    -3.612    -3.048  0.6319   0.048 to 0.999     91% (99%, 83%)                  no sign
+T4M     -95.523  -102.856   -82.114  0.1610   0.161 to 0.161     90% (100%, 81%)                 no sign
+T4G      -3.650    -3.613    -3.127  0.5545   0.554 to 0.554     89% (100%, 78%)                 no sign
+
+T1   loop counts in groups of three
+T3M  turns (right, left, neither) as Morse
+T3G  turns in groups of three
+T4M  changes in the loop count as Morse
+T4G  changes in the loop count in groups of three
+
+BEST READINGS OF THE CIPHER (a pass must read as English; ? = nothing)
+T1   IBU KSOWNFEERPESIMBUR YRALLY
+     boustrophedon A; from value 2; values = digits 210, places 321, 26 letters, turned 5
+T3M   TM??? ESN NTAFEN?E EP
+     fully reversed; right = dash, left = gap, neither = dot
+T3G  PDARRIFFMAISSHWAGERLONBBSASS
+     each line reversed; from value 1; values = digits 012, places 231, 26 letters, turned 10
+T4M   W NT S O NTE?ZHO TGEN LG O OT
+     fully reversed; no change = dot, up one = gap, up two = dash
+T4G  XISIUN?A LUERCLUDIPSOHBOSDIF
+     fully reversed; from value 1; values = digits 102, places 231, 24 letters, turned 6
+
+LOG (last 12 lines)
+  2026-12-27T14:35:41-07:00 shuffle 2,400/5,000  (14.82s)
+  2026-12-27T14:35:52-07:00 pairs 2,400/5,000  (10.47s)
+  2026-12-27T14:36:02-07:00 shuffle 3,200/5,000  (10.45s)
+  2026-12-27T14:36:11-07:00 pairs 3,200/5,000  (8.85s)
+  2026-12-27T14:36:20-07:00 shuffle 4,000/5,000  (8.97s)
+  2026-12-27T14:36:29-07:00 pairs 4,000/5,000  (8.12s)
+  2026-12-27T14:36:37-07:00 shuffle 4,800/5,000  (8.25s)
+  2026-12-27T14:36:48-07:00 pairs 4,800/5,000  (10.29s)
+  2026-12-27T14:36:53-07:00 shuffle 5,000/5,000  (4.86s)
+  2026-12-27T14:36:56-07:00 pairs 5,000/5,000  (3.65s)
+  2026-12-27T14:36:57-07:00 all finished
+  2026-12-27T14:36:57-07:00 END session, 2m 21.5s
