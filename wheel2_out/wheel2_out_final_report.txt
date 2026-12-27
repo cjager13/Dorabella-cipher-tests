@@ -1,0 +1,56 @@
+DORABELLA WHEEL 2 REPORT: all the half-turns as signals, two disks and a shift key
+started 2026-12-26T14:52:27-07:00   written 2026-12-26T17:15:44-07:00   sessions 2   computing 2h 22m 59.9s
+Line: p < 0.0063 (8 families). p is against pair-preserving copies with 23 separate signals, 13 of them same-loop.
+
+family  cipher    copies    line      p        copies done  power (0 misread, 2 misread)  verdict
+RS      -10.504   -10.781   -10.260  0.0869    1000         60% (92%, 28%)                    no sign
+RL      -11.364   -11.421   -10.933  0.3477    1000         79% (100%, 57%)                   no sign
+DS      -10.307   -10.685   -10.080  0.0490    1000         41% (72%, 10%)                    INCONCLUSIVE (low power)
+DL      -11.522   -11.568   -10.832  0.3886    1000         66% (98%, 35%)                    no sign
+ES      -11.329   -11.105   -10.526  0.8352    1000         72% (82%, 62%)                    no sign
+EL      -11.697   -11.550   -10.924  0.7423    1000         86% (95%, 78%)                    no sign
+TL       -9.875    -9.916    -9.517  0.3866    1000         52% (75%, 30%)                    no sign
+WN        0.191     0.537     3.322  0.6154    1000        100% (100%, 100%)                  no sign
+
+RS  notebook ring, all half-turns, the second symbol is signal (64 letters)
+RL  notebook ring, all half-turns, every symbol is a letter (87 letters)
+DS  A to Z ring on jumbled symbols, all half-turns, the second symbol is signal (64 letters)
+DL  A to Z ring on jumbled symbols, all half-turns, every symbol is a letter (87 letters)
+ES  A to Z ring on jumbled symbols, 13 same-loop half-turns, the second symbol is signal (74 letters)
+EL  A to Z ring on jumbled symbols, 13 same-loop half-turns, every symbol is a letter (87 letters)
+TL  shift key between two unrelated alphabets, every symbol is a letter (87 letters)
+WN  Elgar's notebook key on the wheel, both ways of counting (64 or 87 letters)
+
+BEST READINGS OF THE CIPHER (a pass must read as English)
+RS  -10.504  KINGASOUREMEEALLEAMAEDWEWASOFSLEHERINEATRYOULATTOFTEARTESCHANTYN
+      shift key: the wheel jumps 10 places, and back at the next signal
+RL  -11.286  CSSUPIHADGLALEANTTOSSTEONOTLEFTFOOURYUSATHITCHALTIMILEORDBLEHEORESERYWESTIMLIWASTEIUKOU
+      shift key: the wheel jumps 14 places, and back at the next signal
+DS  -10.307  CBNPATITDESEEARRESESOAUEUSTIFTHEGODBLEANDMITHANDIONEADNOTHGANDMN
+      shift key: the wheel jumps 6 places, and back at the next signal
+DL  -11.483  NEUAINWHISTSORSPAAUEEARELEMTODADUEABRAUSACNMGWSTANDWOREBIMTOCOULOURLYTOUANDOWTHEMONAKEA
+      shift key: the wheel jumps 7 places, and back at the next signal
+ES  -11.321  DBETUNATOFMYWEWEETHHERIMINSAYANCTORTEENGWAYMYNOCCUMLOTHELSIGHETWHGTNOTARIA
+      shift key: the wheel jumps 18 places, and back at the next signal
+EL  -11.697  YPROMITOLDCASHEBEENTTEMAHARGITATIWOLFORAEWINSTACAIZIXMWLPACEWINDERHZUNERANDSENOPRINSMAS
+      shift key: the wheel jumps 20 places, and back at the next signal
+TL  -9.816  FLUNGAROUGHTINTWEEALLENIWILHEMEMAINMYNUTERALORTHEASSINIMUPHEREADEUNDTHEUEASISHOLLEANDIN
+      two unrelated alphabets, changed at every signal
+WN counted as S  -15.643  OSQOWQYSEEWEEUCCEIKISRGEGKPXYPRFUTDGEDTECHWQQUFPGHECSBDRNSETOPIO
+      one step per signal, step = one letter, towards/away, up-down no turn, reversed, start 12
+WN counted as L  -15.815  YMRPNUGMTHIUNALWEEUCCEQGHGQPCTRTHQWDEWYLERONXAYMOYLCANDQNAFSUCHUMYQHITCOUERGIXSFNZOIKDI
+      steps = the turned symbol's loops, step = 45 degrees, same way, start 21
+
+LOG (last 12 lines)
+  2026-12-26T17:14:59-07:00 TL copies 896/1000  (15.35s)  p so far 0.3835
+  2026-12-26T17:15:13-07:00 TL copies 928/1000  (13.22s)  p so far 0.3886
+  2026-12-26T17:15:24-07:00 TL copies 960/1000  (11.35s)  p so far 0.3902
+  2026-12-26T17:15:36-07:00 TL copies 992/1000  (11.54s)  p so far 0.3867
+  2026-12-26T17:15:38-07:00 TL copies 1000/1000  (2.76s)  p so far 0.3866
+  2026-12-26T17:15:39-07:00 WN copies 200/1000  (0.68s)  p so far 0.6468
+  2026-12-26T17:15:40-07:00 WN copies 400/1000  (0.86s)  p so far 0.5935
+  2026-12-26T17:15:41-07:00 WN copies 600/1000  (0.88s)  p so far 0.6106
+  2026-12-26T17:15:42-07:00 WN copies 800/1000  (0.97s)  p so far 0.6167
+  2026-12-26T17:15:43-07:00 WN copies 1000/1000  (0.98s)  p so far 0.6154
+  2026-12-26T17:15:43-07:00 all finished
+  2026-12-26T17:15:44-07:00 END session, 1h 41m 38.3s
