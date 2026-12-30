@@ -30,6 +30,8 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 
 **27 December 2026.** All 27 half-turns were tried as signals for a cipher wheel (eight tests) and as decoys (five tests): no pass; see [The wheel, version 2](#the-wheel-version-2-all-the-half-turns). A search of every possible split of the alphabet shows that a simple key very probably did not make the posture blocks; see [Can a simple key make the posture blocks?](#can-a-simple-key-make-the-posture-blocks-27-december-2026)
 
+**28-30 December 2026.** If the Dorabella is a tune Dora knew, typed one symbol per note, it should line up with that tune note for note. All of Elgar's *King Olaf* was typed by hand and checked: no match anywhere; see [Known tunes](#known-tunes-27-30-december-2026).
+
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
 ## Why these tests are different
@@ -77,6 +79,41 @@ Most p-values from round 2 on were recalculated from the saved `state.json` file
 - **The scoring text.** The round 2 runs started between 1 and 8 October 2026 (`Dorabella_three.py`, `Dorabella_date.py`, `Dorabella_styles.py`, `Dorabella_cribs.py` and the quotation tests) were scored with a different `english.txt` from the one in this repository. Each run was consistent wherever it could be checked, so its p-values stand, but its raw scores cannot be reproduced exactly from the files here. Runs from 9 October on can.
 
 **New scripts.** `Dorabella_nextthree.py` and `Dorabella_tolerant.py` were each written and frozen before touching the cipher. Both runs are finished; results follow.
+
+## Known tunes, 27-30 December 2026
+
+The earlier melody tests asked whether the cipher behaves like folk tunes in general. This one asks something narrower: is it one particular tune that Elgar and Dora both knew? The candidates come from Elgar's own memories and Dora Penny's memoir, *Edward Elgar: Memories of a Variation*: works written or known before 14 July 1897, listed with their page counts in the project's spreadsheet.
+
+**How a tune is typed.** Each passage goes into four spreadsheet rows: notes (A to G with sharps and flats, R for a rest, octave ignored), lengths, bar numbers and time signatures. A bar check confirms that every note starts in the bar it is labelled with, so slips in the typing show up before any test. Long numbers are typed in parts; parts named alike apart from "Part 1", "Part 2" are joined into one movement, so a quotation that crosses a part boundary is not missed.
+
+**The melody-only rule.** Each passage is typed as one line: the melody, which in a part-song is almost always the soprano. Where the tune passes to another voice, the line follows it, and a voice that takes over a section gets its own set of rows ("via Tenor"). Independent harmony voices, such as an alto or bass with its own line, are not tested. A hidden tune would be one Dora could recognise, and nobody hums the alto. The D8 check below also accepts any one-to-one match of directions to note names, so a voice moving in parallel with the melody fits about as well as the melody does.
+
+**The checks.** `Dorabella_tunematch.py` slides the cipher along each line, from every starting note, in its 5 reading orders, and reports the best place:
+
+| Check | What has to line up |
+| --- | --- |
+| D14 | Same direction where the tune repeats a note, different where it moves |
+| S4 | The same with each symbol (direction and loops) against note and length |
+| D8 | One fixed note name for each of the 8 directions (the best such match) |
+| S24 | One fixed note and length for each of the 24 symbols |
+
+**Two readings.** With rests (each rest uses a symbol) and rests out (only sounded notes use symbols). A planted tune with a rest after every fourth note scores 33% with rests and 87 of 87 with them taken out.
+
+**Pass line.** D8 must get 95% of the overlap right, in either reading, and p must be below 0.0005 against 2,000 pair-preserving copies of the cipher, each read in all 5 orders. Fixed on 29 December 2026, before any piece outside *King Olaf* was checked. Planted tunes are found 87 of 87, and with 3 wrong notes 84 of 87.
+
+**Results.** *King Olaf*, all of it: 3,667 notes in 47 sets of rows, 24 lines after joining, 48 tests.
+
+| Line | Notes | Best D8, with rests / rests out | p with rests | p rests out |
+| --- | --- | --- | --- | --- |
+| No. 6 Now the child of Ironbeard dead | 24 | 13 of 24 / 13 of 22 (59%) | 0.87 | 0.54 |
+| No. 4 Tell how Olaf bore the cross | 28 | 16 of 28 (57%) / 15 of 27 | 0.073 | 0.36 |
+| No. 11 Olaf, Part 2 | 49 | 23 of 49 (47%) / 17 of 37 | 0.032 | 0.88 |
+| No. 14 dialogue, Parts 1-3 | 360 | 34 of 87 (39%) / 30 of 87 | 0.11 | 1.00 |
+| All other 20 lines | | 34-53% | 0.13-1.00 | 0.14-1.00 |
+
+No line comes near a match: the best is 59%, on a short line where chance fits easily. **Corrections on the way:** until 29 December the copies were plain shuffles read forward only, while the real cipher was read in all 5 orders. That made p too low (8 of 48 below 0.05). The rule above fixes both; under it 1 of 48 is below 0.05, about what chance gives. The *King Olaf* numbers above use the fixed rule, so they count as exploratory. The p values now run slightly high (median about 0.7): the real cipher fits tunes a little worse than its own copies do, so the test errs on the cautious side.
+
+**Editions.** "The Dance" from *From the Bavarian Highlands* was typed twice, from the 1901 Joseph Williams vocal score and from a modern engraving. Their sounded notes agree in order except about 16 in Part 1 and 19 in Part 3, and the bar numbers run one apart from bar 75 on. All four lines (soprano and tenor, both editions) score the same with rests, 27 of 70; rests out they score 23 to 32 of 61 to 87. None matches. A typing slip or an editorial change does not hide a match: D8 needs 95% of the notes right, so about 4 wrong notes in 87 are allowed.
 
 ## The Dorabella as a map, 26 December 2026
 
@@ -492,6 +529,7 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | `Dorabella_keywords.py` | K1-K3 keyword keys, and how many half-turns each kind of keyword cipher would leave. Not the round 1 scripts `Dorabella_keyword.py` and `Dorabella_keyword2.py` |
 | `Dorabella_flag.py` | F1-F3B the Union Flag as a key layout and as a colour cycle (needs `Dorabella_keywords.py`) |
 | `Dorabella_liszt.py` | The Liszt fragment against its notes, and its half-turns (needs `Dorabella_transcription_Liszt.csv`, a transcription from a low-resolution scan) |
+| `Dorabella_tunematch.py` | Known tunes: the cipher against hand-typed melodies, note for note, with a bar check (needs the melodies exported from the spreadsheet as CSV, one file per work) |
 
 ### Review scripts (December 2026)
 
@@ -569,6 +607,7 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 
 | Command | Time |
 | --- | --- |
+| `python Dorabella_tunematch.py King_Olaf.csv --out kingolaf_out` (`--selftest` first) | about 5 min on 8 cores |
 | `python Dorabella_three.py --stop-when-done` | 78 h |
 | `python Dorabella_cribs.py --stop-when-done` | 18.5 h |
 | `python Dorabella_morecribs.py --stop-when-done` | 34 h |
@@ -619,6 +658,8 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 ## Private material
 
 Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed from Jerrold Northrop Moore, *Edward Elgar: Letters of a Lifetime* (Oxford, 1990), pages 1-59. **That transcription is not in this repository, for copyright reasons.** The write-up shares only derived counts (for example, "&" 429 times against "and" 50 times) and the few short phrases that appear in the reports. Without the file, `Dorabella_elgarstyle.py` runs its first three styles (`--only E0 E1 E2`), `Dorabella_spaces2.py` leaves out family WE, and the letters quotation test and `Dorabella_cribcheck.py` cannot be rerun.
+
+**The typed melodies are not in this repository either,** until the copyright of the editions they come from has been checked. `melodies_template.csv` shows the format.
 
 ## Notes on the logs
 
