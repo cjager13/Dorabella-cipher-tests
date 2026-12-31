@@ -11,7 +11,7 @@ WHAT IT WRITES, in the folder mxl_out
   Music_<folder>.csv             the melody rows (notes, lengths, bars, meter) of each piece named in melody_parts.csv
   Music_CHECKED.csv              the melody rows of every piece marked "yes" in the checked column: the file for tunematch
   All_Voices_<folder>.csv        the same rows for every voice or instrument except the keyboard
-  mxl_report.txt                 what was read, warnings, and the first bars to check against the print
+  mxl_report.txt                 what was read, warnings, and the bars to check against the print
 
 RULES
   Melody    Chosen in writing, before tunematch sees any of it, in melody_parts.csv in the Musical_Scores folder:
@@ -33,21 +33,27 @@ RULES
               --ties split   one note in each bar
   Rests     R. Rests side by side in one bar are joined.
   Left out  Grace notes. Repeat signs are NOT written out; the report lists them.
+  Checking  The report prints twelve bars of each melody to compare with the printed score: the first eight that have
+            notes, and four drawn at random from the rest, one from each quarter of it, so that they are spread
+            over the whole piece (fixed 30 December 2026, before Op. 27 was checked).
+            The draw depends only on the file name and the bar numbers, so every run and every computer picks the
+            same four, and nobody can choose them. A piece is marked checked only if all twelve agree, and so do
+            the bars that the report flags in its notes.
   Bars whose notes do not fill the time signature are marked "free" in the meter row and listed in the report.
 
 WHAT IT CANNOT DO: know whether the person who made the MuseScore file copied Elgar correctly. Check the bars
   listed in the report against the printed score.
 """
-import argparse, csv, io, re, sys, tempfile, unicodedata, zipfile
+import argparse, csv, hashlib, io, re, sys, tempfile, unicodedata, zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from fractions import Fraction as F
 from pathlib import Path
 
-VERSION = 2
+VERSION = 3
 KEYBOARD = re.compile(r'piano|organ|harmonium|keyboard|klavier|pianoforte|celesta', re.I)
 SEMI = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
-SHOW_BARS = 8
+SHOW_BARS, RANDOM_BARS = 8, 4
 SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
 
 
@@ -193,6 +199,16 @@ def follow(chosen):
     return out
 
 
+def bars_to_check(filename, seq):
+    """(the first eight bars that have notes, four more drawn at random: one from each quarter of the rest). The draw
+    takes the bar with the lowest SHA-256 of file name and bar number, so it is the same on every run and in every
+    version of Python."""
+    live = sorted({b for n, l, b in seq if n != 'R'})
+    rank = lambda k: hashlib.sha256(f'{filename.lower()}|bar {k}'.encode('utf-8')).hexdigest()
+    rest = live[SHOW_BARS:]; cut = [len(rest) * i // RANDOM_BARS for i in range(RANDOM_BARS + 1)]
+    return live[:SHOW_BARS], [min(rest[a:b], key=rank) for a, b in zip(cut, cut[1:]) if b > a]
+
+
 def read_list(where):
     """melody_parts.csv from the folder given, or the one above it: {file: [(parts, checked), ...]}"""
     base = where if where.is_dir() else where.parent
@@ -258,12 +274,10 @@ def convert(path, base, picks, ties):
         rows = rows_of(f"{title} {' then '.join(p[0] for p in chosen)}", seq, meter); mel.append((rows, checked))
         n = sum(1 for s in seq if s[0] != 'R')
         say.append(f"  MELODY: {spec}: {n} notes, {len(seq) - n} rests, {'checked against the print' if checked else 'NOT yet checked against the print'}")
-        shown = 0
-        for k in range(1, len(bars) + 1):
-            c = [f'{a}{l}' for a, l, b in seq if b == k]
-            if not c or all(x[0] == 'R' for x in c): continue
-            say.append(f"      bar {k}: {' '.join(c)}"); shown += 1
-            if shown == SHOW_BARS: break
+        first, drawn = bars_to_check(Path(path).name, seq)
+        for head, ks in (('first bars with notes', first), ('drawn at random, one from each quarter of the rest', drawn)):
+            if ks: say.append(f'    CHECK, {head}:')
+            for k in ks: say.append(f"      bar {k}: {' '.join(f'{x}{l}' for x, l, b in seq if b == k)}")
         for w in warn: say.append(f'    note: {w}')
     return mel, every, say
 
@@ -354,6 +368,11 @@ def selftest():
     check('B flat clarinet C sounds B flat', read_parts(x)[0][1][0]['ev'][0]['n'], 'A#')
     halves, _ = mend([('S', [bar(('C', 60, 48), sig='4/4'), bar(('D', 62, 36)), bar(('E', 64, 12)), bar(('F', 65, 48))])])
     check('two halves of one bar joined', [(x[0], x[2]) for x in line_of(halves[0][1], 'one', [])[0]], [('C', 1), ('D', 2), ('E', 2), ('F', 3)])
+    tune = [('C', 12, k) for k in range(1, 41)] + [('R', 48, k) for k in range(41, 61)]
+    first, drawn = bars_to_check('Some_Tune.mxl', tune)
+    check('first eight bars, then one from each quarter of the rest', (first, [(k - 9) // 8 for k in drawn]), (list(range(1, 9)), [0, 1, 2, 3]))
+    check('the random draw is the same every time', bars_to_check('Some_Tune.mxl', tune)[1], [14, 23, 32, 34])
+    check('a tune of ten bars: the last two are both checked', bars_to_check('x.mxl', tune[:10])[1], [9, 10])
     print('ALL PASS' if ok else 'SOMETHING FAILED'); return 0 if ok else 1
 
 

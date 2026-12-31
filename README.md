@@ -99,7 +99,7 @@ Op. 29 and 30 were only spot-checked, but none of their rows can be relied on. A
 
 - **The tune is named in advance.** A list, `melody_parts.csv`, says which part has the tune in each piece, and which part to follow in bars where the first is silent. A part changed after its result has been seen makes that result exploratory.
 - **A note tied across a barline is one note,** because the idea under test is one symbol for each note.
-- **The print decides.** Before a piece is tested, the first eight bars of its tune that have notes, and any bar the script flags, are compared with a printed score. Only pieces marked as checked go to `Dorabella_tunematch.py`.
+- **The print decides.** Before a piece is tested, twelve bars of its tune are compared with a printed score: the first eight that have notes, and four drawn at random from the rest, one from each quarter of it. Any bar the script flags is compared too. The draw depends only on the file name and the bar numbers, so every run gives the same four bars and nobody can choose them. All of them must agree. Only pieces marked as checked go to `Dorabella_tunematch.py`. (The four random bars were added later the same day, before Op. 27 or any other piece was checked under this rule.)
 - Grace notes are left out, repeats are not written out, and transposing instruments are moved to sounding pitch.
 
 So far only the Romance, Op. 1, has been checked against its print. No digital score has been tested against the cipher yet.
