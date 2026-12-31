@@ -30,7 +30,7 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 
 **27 December 2026.** All 27 half-turns were tried as signals for a cipher wheel (eight tests) and as decoys (five tests): no pass; see [The wheel, version 2](#the-wheel-version-2-all-the-half-turns). A search of every possible split of the alphabet shows that a simple key very probably did not make the posture blocks; see [Can a simple key make the posture blocks?](#can-a-simple-key-make-the-posture-blocks-27-december-2026)
 
-**28-30 December 2026.** If the Dorabella is a tune Dora knew, typed one symbol per note, it should line up with that tune note for note. All of Elgar's *King Olaf* was typed by hand and checked: no match anywhere; see [Known tunes](#known-tunes-27-30-december-2026).
+**28-30 December 2026.** If the Dorabella is a tune Dora knew, typed one symbol per note, it should line up with that tune note for note. All of Elgar's *King Olaf* and *From the Bavarian Highlands* were typed by hand and checked: no match anywhere; see [Known tunes](#known-tunes-27-30-december-2026).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -114,6 +114,15 @@ The earlier melody tests asked whether the cipher behaves like folk tunes in gen
 No line comes near a match: the best is 59%, on a short line where chance fits easily. **Corrections on the way:** until 29 December the copies were plain shuffles read forward only, while the real cipher was read in all 5 orders. That made p too low (8 of 48 below 0.05). The rule above fixes both; under it 1 of 48 is below 0.05, about what chance gives. The *King Olaf* numbers above use the fixed rule, so they count as exploratory. The p values now run slightly high (median about 0.7): the real cipher fits tunes a little worse than its own copies do, so the test errs on the cautious side.
 
 **Editions.** "The Dance" from *From the Bavarian Highlands* was typed twice, from the 1901 Joseph Williams vocal score and from a modern engraving. Their sounded notes agree in order except about 16 in Part 1 and 19 in Part 3, and the bar numbers run one apart from bar 75 on. All four lines (soprano and tenor, both editions) score the same with rests, 27 of 70; rests out they score 23 to 32 of 61 to 87. None matches. A typing slip or an editorial change does not hide a match: D8 needs 95% of the notes right, so about 4 wrong notes in 87 are allowed.
+
+**Plan and stopping rule, fixed 30 December 2026,** after *King Olaf* and the *Bavarian Highlands* were checked and before any other piece:
+
+1. Finish Elgar's own works on the list (*The Light of Life*, *The Black Knight*, *Froissart*, *The Wand of Youth*), from vocal or piano scores where they are shorter.
+2. Then only the passages Dora's memoir names, such as the *Walküre* fire music, not whole operas.
+3. Stop after steps 1 and 2 and write the result up, unless some line scores 70% or more on D8 over at least 60 notes AND has p below 0.01 against the pair-preserving copies. The 60-note floor is there because No. 6 of *King Olaf* reached 59% on its 22 notes while its copies averaged 58% and the best copy reached 73%.
+4. For any larger work beyond that (*Messiah*, Bach, Gilbert and Sullivan), use existing digital scores rather than typing, where their licences allow.
+
+**Bavarian Highlands, 30 December 2026.** All six songs, 3,298 notes, 10 lines after joining: no match. The best stretch is 41% (*False Love*) and the lowest p is 0.055.
 
 ## The Dorabella as a map, 26 December 2026
 
