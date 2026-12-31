@@ -30,7 +30,7 @@ Second, the eight directions fall into two groups of four, and the cipher rarely
 
 **27 December 2026.** All 27 half-turns were tried as signals for a cipher wheel (eight tests) and as decoys (five tests): no pass; see [The wheel, version 2](#the-wheel-version-2-all-the-half-turns). A search of every possible split of the alphabet shows that a simple key very probably did not make the posture blocks; see [Can a simple key make the posture blocks?](#can-a-simple-key-make-the-posture-blocks-27-december-2026)
 
-**28-30 December 2026.** If the Dorabella is a tune Dora knew, typed one symbol per note, it should line up with that tune note for note. All of Elgar's *King Olaf* and *From the Bavarian Highlands* were typed by hand and checked: no match anywhere; see [Known tunes](#known-tunes-27-30-december-2026).
+**28-30 December 2026.** If the Dorabella is a tune Dora knew, typed one symbol per note, it should line up with that tune note for note. **Correction, 30 December 2026: the first results are withdrawn.** The "no match" reported here for *King Olaf* and *From the Bavarian Highlands* came from wrong notes, so both works are still untested; see [Known tunes](#known-tunes-27-30-december-2026).
 
 The full write-up is [Testing the Dorabella Cipher.pdf](Testing%20the%20Dorabella%20Cipher.pdf).
 
@@ -84,9 +84,27 @@ Most p-values from round 2 on were recalculated from the saved `state.json` file
 
 The earlier melody tests asked whether the cipher behaves like folk tunes in general. This one asks something narrower: is it one particular tune that Elgar and Dora both knew? The candidates come from Elgar's own memories and Dora Penny's memoir, *Edward Elgar: Memories of a Variation*: works written or known before 14 July 1897, listed with their page counts in the project's spreadsheet.
 
-**How a tune is typed.** Each passage goes into four spreadsheet rows: notes (A to G with sharps and flats, R for a rest, octave ignored), lengths, bar numbers and time signatures. A bar check confirms that every note starts in the bar it is labelled with, so slips in the typing show up before any test. Long numbers are typed in parts; parts named alike apart from "Part 1", "Part 2" are joined into one movement, so a quotation that crosses a part boundary is not missed.
+**Withdrawn, 30 December 2026: the results for *King Olaf* and *From the Bavarian Highlands*.** This page said that both works were typed by hand and checked, and that nothing matched. That was wrong. The notes were read from scans of the scores by an AI chatbot, and they are not Elgar's. They looked believable and every bar added up, so the bar check passed them. Nobody had compared the notes with the print. When that was done:
 
-**The melody-only rule.** Each passage is typed as one line: the melody, which in a part-song is almost always the soprano. Where the tune passes to another voice, the line follows it, and a voice that takes over a section gets its own set of rows ("via Tenor"). Independent harmony voices, such as an alto or bass with its own line, are not tested. A hidden tune would be one Dora could recognise, and nobody hums the alto. The D8 check below also accepts any one-to-one match of directions to note names, so a voice moving in parallel with the melody fits about as well as the melody does.
+| Work | What the comparison showed |
+| --- | --- |
+| Romance, Op. 1 (not published here before) | In bars 1-38, every bar with notes differs from the printed violin part, except bar 23 |
+| *From the Bavarian Highlands*, Op. 27 | Against digital scores of all six songs, only 10-46% of the notes in each set of rows line up in runs of four or more |
+| *The Light of Life*, Op. 29 (not published here before) | Spot check: the opening of No. 2 is wrong |
+| *King Olaf*, Op. 30 | Spot checks: the openings of No. 1 and No. 13 are wrong; in No. 13 the singing starts while the printed chorus is still silent |
+
+Op. 29 and 30 were only spot-checked, but none of their rows can be relied on. All results for these four works are withdrawn, and the works are untested. The lesson: a check that bars add up says nothing about whether the notes are right.
+
+**How a tune is read now.** The notes come from digital scores (MusicXML files shared by users of MuseScore.com), not from a chatbot or from typing. `Dorabella_mxl2rows.py` turns each file into four rows: notes (A to G with sharps and flats, R for a rest, octave ignored), lengths in ticks (12 to a quarter note), bar numbers and time signatures. The rules, fixed on 30 December 2026 before any digital score was tested:
+
+- **The tune is named in advance.** A list, `melody_parts.csv`, says which part has the tune in each piece, and which part to follow in bars where the first is silent. A part changed after its result has been seen makes that result exploratory.
+- **A note tied across a barline is one note,** because the idea under test is one symbol for each note.
+- **The print decides.** Before a piece is tested, the first eight bars of its tune that have notes, and any bar the script flags, are compared with a printed score. Only pieces marked as checked go to `Dorabella_tunematch.py`.
+- Grace notes are left out, repeats are not written out, and transposing instruments are moved to sounding pitch.
+
+So far only the Romance, Op. 1, has been checked against its print. No digital score has been tested against the cipher yet.
+
+**The melody-only rule.** Each piece is read as one line: the melody, which in a part-song is almost always the soprano. Where the tune passes to another voice, the line follows it. Independent harmony voices, such as an alto or bass with its own line, are not tested. One scene, the end of *Die Walküre*, has two lines: Wotan's voice and the orchestra's tune. A hidden tune would be one Dora could recognise, and nobody hums the alto. The D8 check below also accepts any one-to-one match of directions to note names, so a voice moving in parallel with the melody fits about as well as the melody does.
 
 **The checks.** `Dorabella_tunematch.py` slides the cipher along each line, from every starting note, in its 5 reading orders, and reports the best place:
 
@@ -99,30 +117,16 @@ The earlier melody tests asked whether the cipher behaves like folk tunes in gen
 
 **Two readings.** With rests (each rest uses a symbol) and rests out (only sounded notes use symbols). A planted tune with a rest after every fourth note scores 33% with rests and 87 of 87 with them taken out.
 
-**Pass line.** D8 must get 95% of the overlap right, in either reading, and p must be below 0.0005 against 2,000 pair-preserving copies of the cipher, each read in all 5 orders. Fixed on 29 December 2026, before any piece outside *King Olaf* was checked. Planted tunes are found 87 of 87, and with 3 wrong notes 84 of 87.
+**Pass line.** D8 must get 95% of the overlap right, in either reading, and p must be below 0.0005 against 2,000 pair-preserving copies of the cipher, each read in all 5 orders. Fixed on 29 December 2026, and unchanged since. Planted tunes are found 87 of 87, and with 3 wrong notes 84 of 87.
 
-**Results.** *King Olaf*, all of it: 3,667 notes in 47 sets of rows, 24 lines after joining, 48 tests.
+**A correction to the copies, 29 December 2026.** At first the copies were plain shuffles read forward only, while the real cipher was read in all 5 orders, which made p too low. The pass line above uses the corrected copies. The fault was in the script, not in the notes, so this correction stands.
 
-| Line | Notes | Best D8, with rests / rests out | p with rests | p rests out |
-| --- | --- | --- | --- | --- |
-| No. 6 Now the child of Ironbeard dead | 24 | 13 of 24 / 13 of 22 (59%) | 0.87 | 0.54 |
-| No. 4 Tell how Olaf bore the cross | 28 | 16 of 28 (57%) / 15 of 27 | 0.073 | 0.36 |
-| No. 11 Olaf, Part 2 | 49 | 23 of 49 (47%) / 17 of 37 | 0.032 | 0.88 |
-| No. 14 dialogue, Parts 1-3 | 360 | 34 of 87 (39%) / 30 of 87 | 0.11 | 1.00 |
-| All other 20 lines | | 34-53% | 0.13-1.00 | 0.14-1.00 |
+**Plan and stopping rule, fixed 30 December 2026,** after the first runs on *King Olaf* and the *Bavarian Highlands*, now withdrawn, and before any other piece. The plan and the rule are unchanged, and those works go back on the list:
 
-No line comes near a match: the best is 59%, on a short line where chance fits easily. **Corrections on the way:** until 29 December the copies were plain shuffles read forward only, while the real cipher was read in all 5 orders. That made p too low (8 of 48 below 0.05). The rule above fixes both; under it 1 of 48 is below 0.05, about what chance gives. The *King Olaf* numbers above use the fixed rule, so they count as exploratory. The p values now run slightly high (median about 0.7): the real cipher fits tunes a little worse than its own copies do, so the test errs on the cautious side.
-
-**Editions.** "The Dance" from *From the Bavarian Highlands* was typed twice, from the 1901 Joseph Williams vocal score and from a modern engraving. Their sounded notes agree in order except about 16 in Part 1 and 19 in Part 3, and the bar numbers run one apart from bar 75 on. All four lines (soprano and tenor, both editions) score the same with rests, 27 of 70; rests out they score 23 to 32 of 61 to 87. None matches. A typing slip or an editorial change does not hide a match: D8 needs 95% of the notes right, so about 4 wrong notes in 87 are allowed.
-
-**Plan and stopping rule, fixed 30 December 2026,** after *King Olaf* and the *Bavarian Highlands* were checked and before any other piece:
-
-1. Finish Elgar's own works on the list (*The Light of Life*, *The Black Knight*, *Froissart*, *The Wand of Youth*), from vocal or piano scores where they are shorter.
+1. Finish Elgar's own works on the list (*The Light of Life*, *The Black Knight*, *Froissart*, *The Wand of Youth*), from vocal or piano scores where they are shorter. **Amended 30 December 2026,** after a first run on *The Light of Life*, now withdrawn too, and before any other piece: every Elgar work from Op. 1 to Op. 35 that existed before 14 July 1897, not only those Dora's memoir names, since a memoir written in 1937 cannot list everything she and Elgar knew in 1897. Works Elgar destroyed (Op. 8 and 9) are skipped, and works with low opus numbers but later dates are kept only if composed or played before the cipher. The stopping rule in step 3 is unchanged.
 2. Then only the passages Dora's memoir names, such as the *Walküre* fire music, not whole operas.
-3. Stop after steps 1 and 2 and write the result up, unless some line scores 70% or more on D8 over at least 60 notes AND has p below 0.01 against the pair-preserving copies. The 60-note floor is there because No. 6 of *King Olaf* reached 59% on its 22 notes while its copies averaged 58% and the best copy reached 73%.
-4. For any larger work beyond that (*Messiah*, Bach, Gilbert and Sullivan), use existing digital scores rather than typing, where their licences allow.
-
-**Bavarian Highlands, 30 December 2026.** All six songs, 3,298 notes, 10 lines after joining: no match. The best stretch is 41% (*False Love*) and the lowest p is 0.055.
+3. Stop after steps 1 and 2 and write the result up, unless some line scores 70% or more on D8 over at least 60 notes AND has p below 0.01 against the pair-preserving copies. The 60-note floor is there because No. 6 of *King Olaf* reached 59% on its 22 notes while its copies averaged 58% and the best copy reached 73%. (The notes in that example were wrong, but it still shows how easily chance fits a line that short.)
+4. For any larger work beyond that (*Messiah*, Bach, Gilbert and Sullivan), use existing digital scores, where their licences allow. (Since 30 December 2026 every work is read from digital scores.)
 
 ## The Dorabella as a map, 26 December 2026
 
@@ -538,7 +542,8 @@ The Dorabella *does* beat plain shuffles (p = 0.0020 in 1,016), so its symbol or
 | `Dorabella_keywords.py` | K1-K3 keyword keys, and how many half-turns each kind of keyword cipher would leave. Not the round 1 scripts `Dorabella_keyword.py` and `Dorabella_keyword2.py` |
 | `Dorabella_flag.py` | F1-F3B the Union Flag as a key layout and as a colour cycle (needs `Dorabella_keywords.py`) |
 | `Dorabella_liszt.py` | The Liszt fragment against its notes, and its half-turns (needs `Dorabella_transcription_Liszt.csv`, a transcription from a low-resolution scan) |
-| `Dorabella_tunematch.py` | Known tunes: the cipher against hand-typed melodies, note for note, with a bar check (needs the melodies exported from the spreadsheet as CSV, one file per work) |
+| `Dorabella_tunematch.py` | Known tunes: the cipher against known melodies, note for note, with a bar check (needs the melody rows as CSV, made by `Dorabella_mxl2rows.py`) |
+| `Dorabella_mxl2rows.py` | Turns MuseScore files (`.mxl`) into the melody rows for `Dorabella_tunematch.py`, following `melody_parts.csv`; lists the bars to check against the print. Standard library only |
 
 ### Review scripts (December 2026)
 
@@ -616,7 +621,8 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 
 | Command | Time |
 | --- | --- |
-| `python Dorabella_tunematch.py King_Olaf.csv --out kingolaf_out` (`--selftest` first) | about 5 min on 8 cores |
+| `python Dorabella_mxl2rows.py Musical_Scores` (`--selftest` first) | seconds |
+| `python Dorabella_tunematch.py mxl_out/Music_CHECKED.csv --out tunematch_out_checked` (`--selftest` first) | about 1 to 2 min for each 1,000 notes on 8 cores |
 | `python Dorabella_three.py --stop-when-done` | 78 h |
 | `python Dorabella_cribs.py --stop-when-done` | 18.5 h |
 | `python Dorabella_morecribs.py --stop-when-done` | 34 h |
@@ -668,7 +674,7 @@ These are public-domain texts, included so runs can be reproduced. `english.txt`
 
 Three round-2 tests used Elgar's own letters before 14 July 1897, transcribed from Jerrold Northrop Moore, *Edward Elgar: Letters of a Lifetime* (Oxford, 1990), pages 1-59. **That transcription is not in this repository, for copyright reasons.** The write-up shares only derived counts (for example, "&" 429 times against "and" 50 times) and the few short phrases that appear in the reports. Without the file, `Dorabella_elgarstyle.py` runs its first three styles (`--only E0 E1 E2`), `Dorabella_spaces2.py` leaves out family WE, and the letters quotation test and `Dorabella_cribcheck.py` cannot be rerun.
 
-**The typed melodies are not in this repository either,** until the copyright of the editions they come from has been checked. `melodies_template.csv` shows the format.
+**The scores and the melody rows made from them are not in this repository either:** many of the digital scores carry their makers' own rights notices, and some printed editions may still be in copyright. `melodies_template.csv` shows the format.
 
 ## Notes on the logs
 
