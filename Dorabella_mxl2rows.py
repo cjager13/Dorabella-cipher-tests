@@ -32,14 +32,22 @@ RULES
                              30 December 2026, before any of these scores was tested: one symbol for each note)
               --ties split   one note in each bar
   Rests     R. Rests side by side in one bar are joined.
-  Left out  Grace notes. Repeat signs are NOT written out; the report lists them.
+  Left out  Grace notes.
+  Repeats   Written out as performed (fixed by Cooper Jager on 1 January 2027, before any of these scores was tested:
+            that is how the music is sung and heard). Each repeated passage is played the number of times marked, with
+            its first ending the first time and its second ending the second. A backward sign with no forward sign
+            goes back to the end of the passage before it, or to the last final double bar. Da Capo and Dal Segno
+            are followed where the score prints the words, without taking the repeats again, and stop at Fine.
+            So the bars row counts bars AS PERFORMED, and the report gives the printed bars they come from.
+            The bars to check are still named by their printed numbers.
   Checking  The report prints twelve bars of each melody to compare with the printed score: the first eight that have
             notes, and four drawn at random from the rest, one from each quarter of it, so that they are spread
             over the whole piece (fixed 30 December 2026, before Op. 27 was checked).
             The draw depends only on the file name and the bar numbers, so every run and every computer picks the
             same four, and nobody can choose them. A piece is marked checked only if all twelve agree, and so do
             the bars that the report flags in its notes.
-  Bars whose notes do not fill the time signature are marked "free" in the meter row and listed in the report.
+  Bars whose notes do not fill the time signature are marked "free" in the meter row and listed in the report. If a
+  note is held into such a bar, its true length is given as a time signature instead (10-16 is ten sixteenths).
 
 WHAT IT CANNOT DO: know whether the person who made the MuseScore file copied Elgar correctly. Check the bars
   listed in the report against the printed score.
@@ -50,7 +58,7 @@ from datetime import datetime
 from fractions import Fraction as F
 from pathlib import Path
 
-VERSION = 3
+VERSION = 4
 KEYBOARD = re.compile(r'piano|organ|harmonium|keyboard|klavier|pianoforte|celesta', re.I)
 SEMI = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
 SHOW_BARS, RANDOM_BARS = 8, 4
@@ -82,24 +90,22 @@ def read_xml(path):
 
 
 def read_parts(root):
-    """[(name, [bar, ...])]; bar = dict(sig, events, full, repeat). Times are in ticks."""
+    """[(name, [bar, ...])]; bar = dict(sig, events, full, end, raw bar numbers, signature in force). Times are in ticks."""
     names = {s.get('id'): plain(s.findtext('part-name')) or s.get('id') for s in root.iter('score-part')}
     parts = []
     for pt in root.findall('part'):
-        div, full, bars, shift = 1, None, [], 0
+        div, full, bars, shift, now_sig = 1, None, [], 0, None
         for m in pt.findall('measure'):
-            t, prev, ev, sig, rep, end = F(0), F(0), [], None, [], F(0)
+            t, prev, ev, sig, end = F(0), F(0), [], None, F(0)
             for e in m:
                 if e.tag == 'attributes':
                     if e.findtext('divisions'): div = int(e.findtext('divisions'))
                     if e.findtext('time/beats'):
                         a, b = e.findtext('time/beats'), e.findtext('time/beat-type')
-                        sig = f'{a}/{b}'; full = F(48 * sum(int(x) for x in a.split('+')), int(b))
+                        sig = now_sig = f'{a}/{b}'; full = F(48 * sum(int(x) for x in a.split('+')), int(b))
                     if e.find('transpose') is not None: shift = int(float(e.findtext('transpose/chromatic') or 0))
                 elif e.tag == 'backup': t -= F(12 * int(e.findtext('duration')), div)
                 elif e.tag == 'forward': t += F(12 * int(e.findtext('duration')), div)
-                elif e.tag == 'barline':
-                    if e.find('repeat') is not None: rep.append(e.find('repeat').get('direction'))
                 elif e.tag == 'note' and e.find('grace') is None and e.find('cue') is None:
                     d = F(12 * int(e.findtext('duration')), div)
                     chord = e.find('chord') is not None
@@ -114,9 +120,76 @@ def read_parts(root):
                                    stop=any(x.get('type') == 'stop' for x in e.findall('tie'))))
                     if not chord: prev = t; t += d
                 end = max(end, t)
-            bars.append(dict(sig=sig, ev=ev, full=full, rep=rep, end=end))
+            bars.append(dict(sig=sig, ev=ev, full=full, end=end, raw=[len(bars)], force=now_sig))
         parts.append((names.get(pt.get('id'), pt.get('id')), bars))
     return parts
+
+
+def road(root):
+    """The bars of the file in the order they are performed: [(bar index from 0, how it was reached), ...] and notes.
+    how: '' follows on; 'back' after a repeat, Da Capo or Dal Segno; 'skip' past a first ending."""
+    size = max(len(pt.findall('measure')) for pt in root.findall('part')); said = []
+    fwd, back, last, fine, capo, segno, sign, ends = set(), {}, set(), set(), set(), None, set(), {}
+    for pt in root.findall('part'):
+        open_end = None
+        for i, m in enumerate(pt.findall('measure')):
+            words = ' '.join(w.text or '' for w in m.iter('words')).lower()
+            for b in m.findall('barline'):
+                r, e = b.find('repeat'), b.find('ending')
+                if e is not None and e.get('type') == 'start':
+                    open_end = (i, {int(x) for x in re.findall(r'\d+', e.get('number') or '1')}); ends[i] = (i, open_end[1])
+                elif e is not None and open_end: ends[open_end[0]] = (i, open_end[1]); open_end = None
+                if r is not None and r.get('direction') == 'forward': fwd.add(i)
+                elif r is not None: back[i] = int(r.get('times') or 2)
+                elif b.findtext('bar-style') == 'light-heavy': last.add(i)
+            for x in m.iter('sound'):
+                if x.get('segno'): segno = i
+                if x.get('fine'): fine.add(i)
+                if x.get('dacapo') or x.get('dalsegno'):
+                    if re.search(r'd\.? ?[cs]\.?( |$)|da capo|dal segno', words): (capo if x.get('dacapo') else sign).add(i)
+                    elif i not in {q[0] for q in said}: said.append((i, 'a jump used only for playback, with no words in the score: not followed'))
+    order, i, start, turn, final, how = [], 0, 0, 1, False, ''
+    while i < size and len(order) < 20 * size:
+        if i in ends and how != 'in':
+            stop, which = ends[i]
+            if (stop in back) if final else (turn not in which): i = stop + 1; how = 'skip'; continue
+        if i in fwd and how != 'back': start, turn = i, 1
+        order.append((i, how)); how = ''
+        if final and i in fine: break
+        if i in back and not final:
+            if turn < back[i]: turn += 1; i = start; how = 'back'; continue
+            start, turn = i + 1, 1
+        elif i in last or (turn > 1 and any(b == i for b, w in ends.values())): start, turn = i + 1, 1
+        if (i in capo or i in sign) and not final:
+            final = True; how = 'back'; said.append((i, 'Da Capo or Dal Segno, followed'))
+            if i in sign and segno is None: said.append((i, 'but the file has no segno: went back to the start'))
+            i = segno if i in sign and segno is not None else 0; continue
+        i += 1
+    return order, said
+
+
+def perform(parts, order):
+    """Every part with its bars in the order performed."""
+    got = []
+    for name, bars in parts:
+        new, before = [], None
+        for i, how in order:
+            b = dict(bars[i])
+            if how == 'back': b['ev'] = [dict(e, stop=False) if e['t'] == 0 else e for e in b['ev']]
+            if how and b['force'] != before: b['sig'] = b['force']
+            new.append(b); before = b['force']
+        got.append((name, new))
+    return got
+
+
+def stretches(order, printed):
+    """'1-36, 29-34, 37-187': the performed order in printed bar numbers."""
+    runs = []
+    for i, how in order:
+        k = printed[i]
+        if runs and not how and k - runs[-1][1] in (0, 1): runs[-1][1] = k
+        else: runs.append([k, k])
+    return ', '.join(f'{a}-{b}' if b > a else str(a) for a, b in runs)
 
 
 def line_of(bars, ties, warn):
@@ -158,9 +231,14 @@ def line_of(bars, ties, warn):
             if ties == 'one' and i == 0 and tied and out and out[-1][0] == n and out[-1][2] < k:
                 out[-1] = (n, out[-1][1] + l, out[-1][2])
             else: out.append((n, l, k))
-        if bar['rep']: warn.append(f"bar {k}: repeat sign ({', '.join(bar['rep'])}), not written out")
     for k, bar in enumerate(bars, 1):                        # "free" works only if the bar's own notes fill it
-        if bar.get('free') and k not in meter and sum(l for n, l, b in out if b == k) == bar['fill']: meter[k] = 'free'
+        if bar.get('free') and sum(l for n, l, b in out if b == k) == bar['fill']:
+            if k in meter: meter.setdefault(k + 1, meter[k])    # a new signature in a bar that does not fill it: it starts
+            meter[k] = 'free'                                   # with the next bar, and this one is free
+        elif bar.get('free') and bar['fill'] % 3 == 0 and any(b == k for n, l, b in out):
+            sig = next((x['sig'] for x in reversed(bars[:k]) if x['sig']), None)      # a note is held into the bar, so
+            if sig and k < len(bars): meter.setdefault(k + 1, sig.replace('/', '-'))  # "free" cannot give its length:
+            meter[k] = f"{bar['fill'] // 3}-16"                                       # write the length as a signature
     return out, meter
 
 
@@ -181,7 +259,7 @@ def mend(parts):
             if not after[0]['sig'] and end + max(b['end'] for b in after) == full:
                 for n, b in parts:
                     a, c = b[k], b.pop(k + 1)
-                    a['ev'] = a['ev'] + [dict(e, t=e['t'] + end) for e in c['ev']]; a['rep'] = a['rep'] + c['rep']; a['end'] = full
+                    a['ev'] = a['ev'] + [dict(e, t=e['t'] + end) for e in c['ev']]; a['raw'] = a['raw'] + c['raw']; a['end'] = full
                 size -= 1; said.append(f'bar {k + 1}: two short bars in the file, joined into the one printed bar (later bar numbers go down by 1)')
         k += 1
     return parts, said
@@ -217,7 +295,9 @@ def read_list(where):
         if f.exists():
             got = {}
             with open(f, newline='', encoding='utf-8-sig') as h:
-                for r in csv.DictReader(h):
+                table = csv.DictReader(h); gone = [c for c in ('file', 'parts', 'checked') if c not in (table.fieldnames or [])]
+                if gone: raise SystemExit(f"{f}: no column headed {' or '.join(gone)}. The first line must read: file,parts,checked,why")
+                for r in table:
                     if (r.get('file') or '').strip():
                         got.setdefault(r['file'].strip().lower(), []).append(
                             ((r.get('parts') or '').strip(), (r.get('checked') or '').strip().lower() == 'yes'))
@@ -248,20 +328,23 @@ def write_csv(path, sets):
 
 def convert(path, base, picks, ties):
     """([(melody rows, checked), ...], all rows, report lines). picks = [(parts, checked), ...] or None."""
-    root = read_xml(path); parts, said = mend(read_parts(root)); say = []
+    root = read_xml(path); raw = read_parts(root); parts, said = mend(raw); say = []
+    order, jumps = road(root); played = mend(perform(raw, order))[0] if any(h for i, h in order) else parts
+    printed = {i: k for k, b in enumerate(parts[0][1], 1) for i in b['raw']}
     title = plain(base); src = [x.text for x in root.iter('source') if x.text]
     who = [f"{x.get('type')}: {plain(x.text)}" for x in root.iter('creator') if x.text]
     say += [f'file: {path}', f'  source: {src[0] if src else "not given"}', f"  credits: {'; '.join(who) or 'none'}"]
     for r in root.iter('rights'): say.append(f'  rights: {plain(r.text)}')
-    say += [f'  mended: {x}' for x in said]
-    names = [p[0] for p in parts]; labelled = []
-    for i, (name, bars) in enumerate(parts):
-        labelled.append((name if names.count(name) == 1 else f'{name} {names[:i + 1].count(name)}', bars))
+    say += [f'  mended: {x}' for x in said] + [f'  bar {printed[i]}: {x}' for i, x in jumps]
+    if played is not parts: say.append(f'  PERFORMED, in printed bar numbers: {stretches(order, printed)}')
+    names = [p[0] for p in parts]
+    label = lambda ps: [(n if names.count(n) == 1 else f'{n} {names[:i + 1].count(n)}', b) for i, (n, b) in enumerate(ps)]
+    labelled, heard = label(parts), dict(label(played))
     usable = [p for p in labelled if not KEYBOARD.search(p[0])] or labelled[:1]
     every = []
-    for label, bars in usable:
-        warn = []; seq, meter = line_of(bars, ties, warn); every.append(rows_of(f'{title} {label}', seq, meter))
-        n = sum(1 for s in seq if s[0] != 'R'); say.append(f'  {label}: {len(bars)} bars, {n} notes, {len(seq) - n} rests')
+    for label_, bars in usable:
+        warn = []; bars = heard[label_]; seq, meter = line_of(bars, ties, warn); every.append(rows_of(f'{title} {label_}', seq, meter))
+        n = sum(1 for s in seq if s[0] != 'R'); say.append(f'  {label_}: {len(bars)} bars, {n} notes, {len(seq) - n} rests')
     mel = []
     if picks is None: say.append('  !! NOT IN melody_parts.csv: no melody rows written')
     for spec, checked in picks or []:
@@ -270,14 +353,15 @@ def convert(path, base, picks, ties):
         chosen = [next((p for p in labelled if p[0].lower() == w.lower()), None) for w in want]
         if None in chosen or not want[0]:
             say.append(f"  !! no part named {[w for w, c in zip(want, chosen) if c is None]}; the parts are {[p[0] for p in labelled]}"); continue
-        bars = follow(chosen); warn = []; seq, meter = line_of(bars, ties, warn)
+        warn = []; seen, _ = line_of(follow(chosen), ties, warn)          # as printed: for the check against the print
+        seq, meter = line_of(follow([(n, heard[n]) for n, b in chosen]), ties, [])      # as performed: for the rows
         rows = rows_of(f"{title} {' then '.join(p[0] for p in chosen)}", seq, meter); mel.append((rows, checked))
         n = sum(1 for s in seq if s[0] != 'R')
         say.append(f"  MELODY: {spec}: {n} notes, {len(seq) - n} rests, {'checked against the print' if checked else 'NOT yet checked against the print'}")
-        first, drawn = bars_to_check(Path(path).name, seq)
+        first, drawn = bars_to_check(Path(path).name, seen)
         for head, ks in (('first bars with notes', first), ('drawn at random, one from each quarter of the rest', drawn)):
             if ks: say.append(f'    CHECK, {head}:')
-            for k in ks: say.append(f"      bar {k}: {' '.join(f'{x}{l}' for x, l, b in seq if b == k)}")
+            for k in ks: say.append(f"      bar {k}: {' '.join(f'{x}{l}' for x, l, b in seen if b == k)}")
         for w in warn: say.append(f'    note: {w}')
     return mel, every, say
 
@@ -358,16 +442,40 @@ def selftest():
     def bar(*notes, sig=None):
         t, ev = F(0), []
         for n, h, d in notes: ev.append(dict(t=t, d=F(d), n=n, h=h, v=1, stop=False)); t += d
-        return dict(sig=sig, ev=ev, full=F(48), rep=[], end=t)
+        return dict(sig=sig, ev=ev, full=F(48), end=t, raw=[0], force=sig)
     top = [bar(('C', 60, 48), sig='4/4'), bar(('R', -1, 48)), bar(('D', 62, 48))]
     low = [bar(('E', 52, 48), sig='4/4'), bar(('F', 53, 24), ('G', 55, 24)), bar(('A', 57, 48))]
     check('soprano, then alto where the soprano is silent', [x[0] for x in line_of(follow([('S', top), ('A', low)]), 'one', [])[0]], ['C', 'F', 'G', 'D'])
+    odd = [bar(('C', 60, 48), sig='4/4'), dict(bar(('D', 62, 30), sig='3/4'), full=F(36)), dict(bar(('E', 64, 36)), full=F(36))]
+    check('a new time signature in a bar that does not fill it', line_of(odd, 'one', [])[1], {1: '4-4', 2: 'free', 3: '3-4'})
+    held = [bar(('C', 60, 48), sig='4/4'), dict(bar(('C', 60, 18), ('D', 62, 12))), bar(('E', 64, 48))]
+    held[1]['ev'][0]['stop'] = True
+    check('a short bar with a note held into it', line_of(held, 'one', [])[1], {1: '4-4', 2: '10-16', 3: '4-4'})
     x = ET.fromstring('<score-partwise><part-list><score-part id="P1"><part-name>Clarinet</part-name></score-part></part-list><part id="P1">'
                       '<measure number="1"><attributes><divisions>1</divisions><transpose><chromatic>-2</chromatic></transpose></attributes>'
                       '<note><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration></note></measure></part></score-partwise>')
     check('B flat clarinet C sounds B flat', read_parts(x)[0][1][0]['ev'][0]['n'], 'A#')
     halves, _ = mend([('S', [bar(('C', 60, 48), sig='4/4'), bar(('D', 62, 36)), bar(('E', 64, 12)), bar(('F', 65, 48))])])
     check('two halves of one bar joined', [(x[0], x[2]) for x in line_of(halves[0][1], 'one', [])[0]], [('C', 1), ('D', 2), ('E', 2), ('F', 3)])
+    def score(*ms):
+        """Each bar is (letter, marks); marks: f b = repeat signs, 1 2 = endings, | = final bar, S D F = segno, D.S., Fine."""
+        text, was = '', ''
+        for i, (step, k) in enumerate(ms):
+            left = ('<repeat direction="forward"/>' if 'f' in k else '') + ''.join(f'<ending number="{n}" type="start"/>' for n in '12' if n in k)
+            right = ('<repeat direction="backward"/>' if 'b' in k else '') + ''.join(f'<ending number="{n}" type="stop"/>' for n in '12' if n in k)
+            text += (f'<measure number="{i + 1}">' + ('<attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes>' if not i else '')
+                     + (f'<barline location="left">{left}</barline>' if left else '') + ('<sound segno="s"/>' if 'S' in k else '')
+                     + ('<direction><direction-type><words>D.S. al Fine</words></direction-type><sound dalsegno="s"/></direction>' if 'D' in k else '')
+                     + ('<sound dalsegno="s"/>' if 'd' in k else '') + ('<sound fine="yes"/>' if 'F' in k else '')
+                     + f'<note><pitch><step>{step}</step><octave>5</octave></pitch><duration>4</duration></note>'
+                     + (f'<barline location="right">{"<bar-style>light-heavy</bar-style>" if "|" in k else ""}{right}</barline>' if right or '|' in k else '') + '</measure>')
+        r = ET.fromstring('<score-partwise><part-list><score-part id="P1"><part-name>V</part-name></score-part></part-list><part id="P1">' + text + '</part></score-partwise>')
+        o, _ = road(r); return ''.join(x[0] for x in line_of(perform(read_parts(r), o)[0][1], 'one', [])[0]), stretches(o, {i: i + 1 for i in range(len(ms))})
+    check('no repeats: left as printed', score(('A', ''), ('B', ''), ('C', '')), ('ABC', '1-3'))
+    check('repeat with first and second endings', score(('A', ''), ('B', 'f'), ('C', '1b'), ('D', '2'), ('E', '')), ('ABCBDE', '1-3, 2, 4-5'))
+    check('no forward sign: back to the last final bar', score(('A', ''), ('B', '|'), ('C', ''), ('D', 'b'), ('E', ''), ('F', 'b')), ('ABCDCDEFEF', '1-4, 3-6, 5-6'))
+    check('Dal Segno al Fine, repeat not taken again', score(('A', ''), ('B', 'S'), ('C', 'fb'), ('D', 'F'), ('E', 'D')), ('ABCCDEBCD', '1-3, 3-5, 2-4'))
+    check('a jump with no words in the score is not followed', score(('A', 'S'), ('B', 'd'), ('C', ''))[0], 'ABC')
     tune = [('C', 12, k) for k in range(1, 41)] + [('R', 48, k) for k in range(41, 61)]
     first, drawn = bars_to_check('Some_Tune.mxl', tune)
     check('first eight bars, then one from each quarter of the rest', (first, [(k - 9) // 8 for k in drawn]), (list(range(1, 9)), [0, 1, 2, 3]))
